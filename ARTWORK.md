@@ -1,0 +1,3 @@
+# Website artwork
+
+Replace files in `artwork/` with SVGs of the same name to update the website without editing HTML. The map uses an 800 × 510 viewBox; the three research illustrations use 360 × 190. Keep those aspect ratios for the existing layout. Colors and line weights are stored directly in the SVGs for independent editing. The header depicts selected observed IBTrACS tropical cyclone tracks (1990–2024), with simplified Natural Earth coastlines; track colors are decorative, not intensity. Research illustrations are schematic. If replacing the header with a different data source, update its attribution and alternative text in `index.html`.
