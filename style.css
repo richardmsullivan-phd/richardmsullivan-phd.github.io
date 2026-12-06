@@ -505,3 +505,169 @@ a:focus-visible {
     }
 
 }
+
+/* ===== PLACES, PROCESSES, AND RECORDS ===== */
+
+.gallery-section {
+    background: var(--ocean);
+    color: #f5f6f3;
+}
+
+.gallery-section .section-head p {
+    color: #c6d6dc;
+}
+
+/* Adjust these three variables to change the carousel dimensions. */
+.research-gallery {
+    --gallery-height: clamp(240px, 42vw, 520px);
+    --thumbnail-width: 88px;
+    --thumbnail-height: 60px;
+    min-width: 0;
+}
+
+.gallery-stage {
+    background: var(--ocean-deep);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.gallery-slide {
+    margin: 0;
+}
+
+.gallery-slide[hidden],
+.gallery-controls[hidden] {
+    display: none;
+}
+
+.gallery-image {
+    height: var(--gallery-height);
+}
+
+.gallery-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Preserve complete photographs and scientific figures without cropping. */
+.gallery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-slide figcaption {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 14px 20px;
+}
+
+.gallery-category {
+    color: #abc4cf;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.gallery-title {
+    font-family: var(--serif);
+    font-size: 20px;
+}
+
+.gallery-controls {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.gallery-controls button {
+    cursor: pointer;
+    color: #e6eff1;
+    background: transparent;
+    border: 1px solid #ffffff36;
+    border-radius: 3px;
+    font-family: inherit;
+}
+
+.gallery-controls button:focus-visible {
+    outline: 2px solid #e2ac82;
+    outline-offset: 3px;
+}
+
+.gallery-prev,
+.gallery-next {
+    height: 40px;
+    width: 100%;
+    font-size: 21px;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover {
+    background: #ffffff12;
+}
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #73929d transparent;
+}
+
+.gallery-thumbnail {
+    flex: 0 0 var(--thumbnail-width);
+    height: var(--thumbnail-height);
+    padding: 3px;
+    opacity: .65;
+}
+
+.gallery-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-thumbnail[aria-current="true"],
+.gallery-thumbnail:hover {
+    opacity: 1;
+    border-color: #e2ac82;
+}
+
+.gallery-counter {
+    text-align: right;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: #abc4cf;
+    margin: 8px 0 0;
+}
+
+@media (max-width: 580px) {
+    .research-gallery {
+        --gallery-height: clamp(220px, 72vw, 360px);
+        --thumbnail-width: 66px;
+        --thumbnail-height: 48px;
+    }
+
+    .gallery-controls {
+        gap: 6px;
+        grid-template-columns: 34px minmax(0, 1fr) 34px;
+    }
+
+    .gallery-slide figcaption {
+        padding: 12px;
+        gap: 4px 12px;
+    }
+
+    .gallery-title {
+        font-size: 17px;
+    }
+}
