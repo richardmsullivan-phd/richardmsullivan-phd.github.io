@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" role="img" aria-label="Schematic coastal hazard map"><rect width="360" height="190" fill="#c5dce2"/><path d="M0 0H207L185 26 194 40 169 57 180 72 147 92 159 107 132 127 146 145 120 160 126 190H0Z" fill="#b7c3b1"/><g stroke="#e8ede3" fill="none" stroke-width="1"><path d="M19 0L23 190M44 0L48 190M75 0L78 190M105 0L110 190M0 28H191M0 57H169M0 88H148M0 117H145M0 147H133M0 171H124"/></g><path d="M207 0L185 26 194 40 169 57 180 72 147 92 159 107 132 127 146 145 120 160 126 190" stroke="#537d90" stroke-width="12" opacity=".36" fill="none"/><path d="M207 0L185 26 194 40 169 57 180 72 147 92 159 107 132 127 146 145 120 160 126 190" stroke="#537d90" stroke-width="2" fill="none"/><circle cx="190" cy="23" r="6" fill="#c28a64" stroke="#f7f4e9" stroke-width="1.5"/><circle cx="177" cy="54" r="6" fill="#4f7790" stroke="#f7f4e9" stroke-width="1.5"/><circle cx="168" cy="80" r="6" fill="#c28a64" stroke="#f7f4e9" stroke-width="1.5"/><circle cx="149" cy="105" r="6" fill="#4f7790" stroke="#f7f4e9" stroke-width="1.5"/><circle cx="138" cy="130" r="6" fill="#c28a64" stroke="#f7f4e9" stroke-width="1.5"/><circle cx="126" cy="160" r="6" fill="#4f7790" stroke="#f7f4e9" stroke-width="1.5"/><g stroke="#729cae" fill="none" opacity=".7"><path d="M261 16Q220 55 218 88T173 173M292 18Q250 65 244 103T207 183M325 16Q286 60 280 102T241 190"/></g><text x="17" y="19" fill="#587577" font-size="9" font-family="Arial" letter-spacing="2">COASTAL EXPOSURE</text></svg>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 15.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="612px" height="323px" viewBox="0 234.5 612 323" enable-background="new 0 234.5 612 323" xml:space="preserve">
+<rect y="234.5" fill="#C5DCE2" width="612" height="323"/>
+<path fill="#B7C3B1" d="M0,234.5h351.9l-37.4,44.2l15.3,23.8l-42.5,28.9l18.7,25.5l-56.1,34l20.4,25.5l-45.9,34l23.8,30.6L204,506.5
+	l10.2,51H0V234.5z"/>
+<g>
+	<line fill="none" stroke="#E8EDE3" x1="32.3" y1="234.5" x2="39.1" y2="557.5"/>
+	<line fill="none" stroke="#E8EDE3" x1="74.8" y1="234.5" x2="81.6" y2="557.5"/>
+	<line fill="none" stroke="#E8EDE3" x1="127.5" y1="234.5" x2="132.6" y2="557.5"/>
+	<line fill="none" stroke="#E8EDE3" x1="178.5" y1="234.5" x2="187" y2="557.5"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="282.1" x2="324.7" y2="282.1"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="331.4" x2="287.3" y2="331.4"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="384.1" x2="251.6" y2="384.1"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="433.4" x2="246.5" y2="433.4"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="484.4" x2="226.1" y2="484.4"/>
+	<line fill="none" stroke="#E8EDE3" x1="0" y1="525.2" x2="210.8" y2="525.2"/>
+	<line fill="none" stroke="#E8EDE3" x1="228.5" y1="234.5" x2="237" y2="440.839"/>
+	<line fill="none" stroke="#E8EDE3" x1="278.5" y1="234.5" x2="282.75" y2="360.3"/>
+</g>
+<path opacity="0.36" fill="none" stroke="#537D90" stroke-width="12" enable-background="new    " d="M351.9,234.5l-37.4,44.2
+	l15.3,23.8l-42.5,28.9l18.7,25.5l-56.1,34l20.4,25.5l-45.9,34l23.8,30.6L204,506.5l10.2,51"/>
+<path fill="none" stroke="#537D90" stroke-width="2" d="M351.9,234.5l-37.4,44.2l15.3,23.8l-42.5,28.9l18.7,25.5l-56.1,34l20.4,25.5
+	l-45.9,34l23.8,30.6L204,506.5l10.2,51"/>
+<circle fill="#C28A64" stroke="#F7F4E9" stroke-width="1.5" cx="323" cy="273.6" r="10.2"/>
+<circle fill="#4F7790" stroke="#F7F4E9" stroke-width="1.5" cx="300.9" cy="326.3" r="10.2"/>
+<circle fill="#C28A64" stroke="#F7F4E9" stroke-width="1.5" cx="285.6" cy="370.5" r="10.2"/>
+<circle fill="#4F7790" stroke="#F7F4E9" stroke-width="1.5" cx="253.3" cy="413" r="10.2"/>
+<circle fill="#C28A64" stroke="#F7F4E9" stroke-width="1.5" cx="234.6" cy="455.5" r="10.2"/>
+<circle fill="#4F7790" stroke="#F7F4E9" stroke-width="1.5" cx="214.2" cy="506.5" r="10.2"/>
+<g opacity="0.7">
+	<path fill="none" stroke="#729CAE" d="M443.7,261.7c-46.467,44.2-70.834,85-73.101,122.4s-27.767,85.567-76.5,144.5 M496.4,265.1
+		C448.8,318.367,421.6,366.533,414.8,409.6c-6.8,43.067-27.767,88.4-62.899,136 M552.5,261.7c-44.2,49.867-69.7,98.6-76.5,146.2
+		c-6.8,47.6-28.9,97.466-66.3,149.6"/>
+</g>
+<text transform="matrix(1 0 0 1 28.8994 266.7998)" fill="#587577" font-family="'Arial-BoldMT'" font-size="18" letter-spacing="3">COASTAL EXPOSURE</text>
+</svg>
