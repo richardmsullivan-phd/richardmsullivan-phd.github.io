@@ -1,0 +1,87 @@
+/* Research Index: shares the homepage's warm paper and Atlantic palette. */
+.research-index {
+    --index-accent: #90573b;
+    --index-selected: #e9eeeb;
+    margin-top: 34px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.research-index [hidden] { display: none; }
+.index-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom: 25px;
+}
+.index-head h3 {
+    margin: 0;
+    font: 400 clamp(28px, 3.4vw, 42px)/1.1 var(--serif);
+    letter-spacing: -.025em;
+}
+.index-head p { max-width: 32ch; margin: 0; color: var(--muted); }
+.index-interactive .index-layout {
+    display: grid;
+    grid-template-columns: minmax(205px, .67fr) minmax(0, 1.8fr);
+    gap: 36px;
+    align-items: start;
+}
+.index-choices { display: grid; gap: 8px; }
+.index-choices button {
+    min-height: 60px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    padding: 12px 8px;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+.index-choices button[aria-pressed="true"] {
+    border-color: var(--index-accent);
+    background: var(--index-selected);
+}
+.index-choices button:focus-visible { outline: 2px solid var(--index-accent); outline-offset: 2px; }
+.index-choices span { display: block; }
+.index-label {
+    color: var(--index-accent);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.index-panel { margin: 0 0 28px; }
+.index-interactive .index-panel { margin-bottom: 0; }
+.index-image { display: block; aspect-ratio: 1.9; background: #f0f2ee; }
+.index-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.index-photo img { object-fit: cover; }
+.index-panel figcaption { max-width: 68ch; padding-top: 13px; }
+.index-panel h4 {
+    margin: 0 0 13px;
+    font: 400 35px/1.07 var(--serif);
+    letter-spacing: -.025em;
+}
+.index-panel p { margin: 0 0 12px; }
+.index-panel .index-credit { color: var(--muted); font-size: 13px; }
+.index-paper { font-weight: 700; text-underline-offset: 4px; }
+.index-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .index-head { display: block; margin-bottom: 19px; }
+    .index-head p { margin-top: 7px; max-width: 43ch; }
+    .index-interactive .index-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .index-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .index-choices button { font-size: 12px; padding: 7px 5px; }
+    .index-label { font-size: 10px; }
+    .index-panel h4 { font-size: 26px; }
+}
