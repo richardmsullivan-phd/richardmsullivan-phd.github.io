@@ -9,6 +9,8 @@
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="research-index.css?v=2">
         <script src="research-index.js" defer></script>
+        <link rel="stylesheet" href="hurricane-map.css">
+        <script src="hurricane-map.js" defer></script>
     </head>
     <body>
         <a class="skip" href="#research">Skip to content</a>
@@ -38,8 +40,11 @@
                     </div>
                     <!-- Atlantic storm-track illustration -->
                     <div class="map-wrap">
-                        <img class="atlantic-map" src="artwork/atlantic_tracks.svg" alt="Stylized North Atlantic map with a selection of observed tropical cyclone tracks" width="800" height="510">
-                        <p class="map-note">North Atlantic · selected historical tracks, 1990–2024 · IBTrACS</p>
+                        <div class="hurricane-stage">
+                            <img class="atlantic-map" src="artwork/atlantic_tracks.svg" alt="North Atlantic hurricane tracks from 2005 to 2024, with tracks of major landfall storms in orange" width="612" height="391">
+                            <div class="storm-popup" aria-hidden="true" hidden><strong></strong><span class="storm-landfall"></span><span class="storm-peak"></span></div>
+                        </div>
+                        <p class="map-note">North Atlantic · 2005–2024 · <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">IBTrACS</a> <span class="map-hint">· Hover or tap an orange track</span></p>
                     </div>
                 </div>
             </div>

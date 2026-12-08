@@ -1,0 +1,43 @@
+.hurricane-stage { position: relative; }
+.hurricane-stage .storm-map > g { pointer-events: none; }
+.storm-map .storm-target {
+    pointer-events: stroke;
+    fill: none;
+    stroke: transparent;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+    outline: none;
+    touch-action: manipulation;
+}
+.storm-map .storm-accent {
+    fill: none;
+    pointer-events: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke: #ffcc9c;
+    stroke-width: 2.75;
+}
+.map-hint { display: none; }
+.hurricane-stage.is-ready + .map-note .map-hint { display: inline; color: #ecd1ba; }
+.storm-popup {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    max-width: calc(100% - 12px);
+    padding: 9px 13px;
+    border: 1px solid #886750;
+    border-radius: 7px;
+    background: #0c2431;
+    color: #f2f4f3;
+    font-size: .8125rem;
+    line-height: 1.45;
+    box-shadow: 0 5px 14px #0005;
+}
+.storm-popup[hidden] { display: none; }
+.storm-popup strong { display: block; font: 600 1.15rem/1.2 var(--serif); color: #ffcfaa; margin-bottom: 3px; }
+.storm-popup span { display: block; }
+.storm-popup .storm-peak { color: #c3d3db; }
