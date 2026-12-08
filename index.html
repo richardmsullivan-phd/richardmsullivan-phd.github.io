@@ -9,8 +9,8 @@
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="research-index.css?v=2">
         <script src="research-index.js" defer></script>
-        <link rel="stylesheet" href="hurricane-map.css">
-        <script src="hurricane-map.js" defer></script>
+        <link rel="stylesheet" href="hurricane-map.css?v=enso2">
+        <script src="hurricane-map.js?v=enso2" defer></script>
     </head>
     <body>
         <a class="skip" href="#research">Skip to content</a>
@@ -41,10 +41,17 @@
                     <!-- Atlantic storm-track illustration -->
                     <div class="map-wrap">
                         <div class="hurricane-stage">
+                            <div class="enso-filters" role="group" aria-label="Filter hurricanes by ENSO phase. With no filters selected, all tracks are shown." hidden>
+                                <button type="button" data-phase="el-nino" aria-pressed="false">El Niño</button>
+                                <button type="button" data-phase="la-nina" aria-pressed="false">La Niña</button>
+                                <button type="button" data-phase="neutral" aria-pressed="false">Neutral</button>
+                            </div>
+                            <p class="enso-count" role="status" aria-atomic="true" hidden></p>
                             <img class="atlantic-map" src="artwork/atlantic_tracks.svg?v=arial" alt="North Atlantic hurricane tracks from 2005 to 2024, with tracks of major landfall storms in orange" width="612" height="391">
                             <div class="storm-popup" aria-hidden="true" hidden><strong></strong><span class="storm-landfall"></span><span class="storm-peak"></span></div>
                         </div>
                         <p class="map-note">North Atlantic · 2005–2024 · <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">IBTrACS</a> <span class="map-hint">· Hover or tap an orange track</span></p>
+                        <p class="map-note enso-method" hidden>Season groups use <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/">NOAA’s Aug–Oct ONI</a>: El Niño ≥ +0.5 °C, La Niña ≤ −0.5 °C; otherwise neutral. Orange tracks had at least one major landfall.</p>
                     </div>
                 </div>
             </div>

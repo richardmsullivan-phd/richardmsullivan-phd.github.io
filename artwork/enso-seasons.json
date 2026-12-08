@@ -1,0 +1,82 @@
+{
+  "2005": {
+    "oni": -0.1,
+    "phase": "neutral"
+  },
+  "2006": {
+    "oni": 0.5,
+    "phase": "el-nino"
+  },
+  "2007": {
+    "oni": -1.0,
+    "phase": "la-nina"
+  },
+  "2008": {
+    "oni": -0.2,
+    "phase": "neutral"
+  },
+  "2009": {
+    "oni": 0.7,
+    "phase": "el-nino"
+  },
+  "2010": {
+    "oni": -1.4,
+    "phase": "la-nina"
+  },
+  "2011": {
+    "oni": -0.8,
+    "phase": "la-nina"
+  },
+  "2012": {
+    "oni": 0.4,
+    "phase": "neutral"
+  },
+  "2013": {
+    "oni": -0.3,
+    "phase": "neutral"
+  },
+  "2014": {
+    "oni": 0.2,
+    "phase": "neutral"
+  },
+  "2015": {
+    "oni": 2.0,
+    "phase": "el-nino"
+  },
+  "2016": {
+    "oni": -0.4,
+    "phase": "neutral"
+  },
+  "2017": {
+    "oni": -0.2,
+    "phase": "neutral"
+  },
+  "2018": {
+    "oni": 0.5,
+    "phase": "el-nino"
+  },
+  "2019": {
+    "oni": 0.3,
+    "phase": "neutral"
+  },
+  "2020": {
+    "oni": -0.8,
+    "phase": "la-nina"
+  },
+  "2021": {
+    "oni": -0.6,
+    "phase": "la-nina"
+  },
+  "2022": {
+    "oni": -0.9,
+    "phase": "la-nina"
+  },
+  "2023": {
+    "oni": 1.5,
+    "phase": "el-nino"
+  },
+  "2024": {
+    "oni": -0.1,
+    "phase": "neutral"
+  }
+}

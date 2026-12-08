@@ -41,3 +41,51 @@
 .storm-popup strong { display: block; font: 600 1.15rem/1.2 var(--serif); color: #ffcfaa; margin-bottom: 3px; }
 .storm-popup span { display: block; }
 .storm-popup .storm-peak { color: #c3d3db; }
+
+.storm-map .enso-excluded { display: none; }
+.enso-filters[hidden], .enso-count[hidden], .enso-method[hidden] { display: none; }
+.enso-filters {
+    position: absolute;
+    z-index: 1;
+    top: 3%;
+    left: 6%;
+    display: flex;
+    gap: clamp(5px, 1vw, 12px);
+}
+.enso-filters button {
+    min-height: 34px;
+    border: 0;
+    padding: 3px 3px 1px;
+    background: transparent;
+    color: #d6e1e3;
+    font: 650 clamp(11px, 1vw, 13px)/1.2 var(--sans);
+    text-decoration: underline solid transparent;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+.enso-filters button:hover { color: #fff; text-decoration-color: #b0c6ce; }
+.enso-filters button[aria-pressed="true"] {
+    color: #fff;
+    text-decoration-color: #d6e8ec;
+    text-decoration-thickness: 2px;
+}
+.enso-filters button:focus-visible { outline: 2px solid #d6e8ec; outline-offset: 2px; border-radius: 2px; }
+.enso-count {
+    position: absolute;
+    z-index: 1;
+    right: 9%;
+    bottom: 2.2%;
+    margin: 0;
+    font: 500 clamp(9.5px, .92vw, 12px)/1.2 var(--sans);
+    color: #b7cbd3;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    text-shadow: 0 1px 2px #0c2431;
+    white-space: nowrap;
+}
+.enso-method { color: #b1c7ce; line-height: 1.5; }
+@media (max-width: 540px) {
+    .enso-filters { top: 1%; left: 4%; }
+    .enso-filters button { min-height: 30px; }
+    .enso-count { right: 7%; }
+}

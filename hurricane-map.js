@@ -9,9 +9,10 @@
     const svgNS = 'http://www.w3.org/2000/svg';
     const fmt = new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeZone:'UTC'});
     try {
-        const [mapResponse, detailsResponse] = await Promise.all([
+        const [mapResponse, detailsResponse, seasons] = await Promise.all([
             fetch(fallback.getAttribute('src')),
-            fetch('artwork/storm-details.json')
+            fetch('artwork/storm-details.json'),
+            fetch('artwork/enso-seasons.json').then(r => r.ok ? r.json() : null).catch(() => null)
         ]);
         if (!mapResponse.ok || !detailsResponse.ok) return;
         const mapDocument = new DOMParser().parseFromString(await mapResponse.text(), 'image/svg+xml');
@@ -48,7 +49,7 @@
             popupPeak.textContent = 'Peak tropical Atlantic wind: '+storm.peak+' kt';
             popup.hidden = false;
             const rect = stage.getBoundingClientRect();
-            let x = rect.width - popup.offsetWidth - 8, y = 8;
+            let x = rect.width - popup.offsetWidth - 8, y = svg.getBoundingClientRect().top - rect.top + 8;
             if (event?.pointerType === 'mouse' && !pinned) {
                 x = event.clientX - rect.left + 14;
                 if (x + popup.offsetWidth > rect.width - 8) x -= popup.offsetWidth + 28;
@@ -65,6 +66,7 @@
         };
         const layer = document.createElementNS(svgNS,'g');
         layer.setAttribute('aria-label','Major landfall storms');
+        const targets = new Map();
         for (const {source, storm} of paths) {
             const target = document.createElementNS(svgNS,'path');
             target.setAttribute('d',source.getAttribute('d'));
@@ -87,6 +89,7 @@
             target.addEventListener('keydown',e => {
                 if (e.key === 'Enter' || e.key === ' ') {e.preventDefault();toggle();}
             });
+            targets.set(source.id, target);
             layer.append(target);
         }
         layer.prepend(accent);
@@ -97,6 +100,44 @@
         window.addEventListener('resize',clear);
         fallback.replaceWith(svg);
         stage.classList.add('is-ready');
+        const enso = stage.querySelector('.enso-filters');
+        const buttons = [...enso.querySelectorAll('button[data-phase]')];
+        const tracks = [...svg.querySelectorAll('#tracks path[id^="storm-"]')].map(path => ({
+            path, year: path.id.slice(6, 10), target: targets.get(path.id)
+        }));
+        const phases = new Set(buttons.map(b => b.dataset.phase));
+        if (seasons && tracks.length && tracks.every(t => phases.has(seasons[t.year]?.phase))) {
+            const count = stage.querySelector('.enso-count');
+            const selected = new Set();
+            const includes = phase => selected.size === 0 || selected.has(phase);
+            function apply() {
+                clear();
+                let seen = 0, major = 0;
+                for (const {path, year, target} of tracks) {
+                    const visible = includes(seasons[year].phase);
+                    path.classList.toggle('enso-excluded', !visible);
+                    if (target) {
+                        target.classList.toggle('enso-excluded', !visible);
+                        target.setAttribute('tabindex', visible ? '0' : '-1');
+                    }
+                    seen += Number(visible);
+                    major += Number(visible && !!target);
+                }
+                const nYears = Object.values(seasons).filter(s => includes(s.phase)).length;
+                buttons.forEach(b => b.setAttribute('aria-pressed', String(selected.has(b.dataset.phase))));
+                count.textContent = nYears + ' seasons · ' + seen + ' hurricanes · ' + major + ' orange';
+            }
+            for (const b of buttons) b.addEventListener('click', () => {
+                const phase = b.dataset.phase;
+                if (selected.has(phase)) selected.delete(phase);
+                else selected.add(phase);
+                apply();
+            });
+            enso.hidden = false;
+            count.hidden = false;
+            apply();
+            document.querySelector('.enso-method').hidden = false;
+        }
     } catch {
         // The existing static graphic remains visible if the enhancement fails.
     }
