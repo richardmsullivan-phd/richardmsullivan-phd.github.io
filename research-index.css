@@ -85,3 +85,6 @@
     .index-label { font-size: 10px; }
     .index-panel h4 { font-size: 26px; }
 }
+
+/* Give the multi-panel climate figure its natural proportions. */
+.index-track-regimes .index-image { aspect-ratio: 2048 / 1929; background: #fff; }
