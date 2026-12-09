@@ -125,7 +125,7 @@
                 }
                 const nYears = Object.values(seasons).filter(s => includes(s.phase)).length;
                 buttons.forEach(b => b.setAttribute('aria-pressed', String(selected.has(b.dataset.phase))));
-                count.textContent = nYears + ' seasons · ' + seen + ' hurricanes · ' + major + ' orange';
+                count.textContent = nYears + ' seasons · ' + seen + ' hurricanes · ' + major + ' highlighted';
             }
             for (const b of buttons) b.addEventListener('click', () => {
                 const phase = b.dataset.phase;

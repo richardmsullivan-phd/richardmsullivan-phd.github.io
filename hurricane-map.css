@@ -84,6 +84,7 @@
     white-space: nowrap;
 }
 .enso-method { color: #b1c7ce; line-height: 1.5; }
+.major-landfall-key { color: #E2AC82; }
 @media (max-width: 540px) {
     .enso-filters { top: 1%; }
     .enso-count { right: 7%; }
