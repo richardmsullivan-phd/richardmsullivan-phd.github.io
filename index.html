@@ -9,9 +9,9 @@
         <link rel="icon" href="favicon.svg?v=ink-blue-full" type="image/svg+xml" sizes="any">
         <title>Richard M. Sullivan | Climate &amp; Coastal Hazards</title>
         <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="research-index.css?v=2">
+        <link rel="stylesheet" href="research-index.css?v=cesm">
         <script src="research-index.js" defer></script>
-        <link rel="stylesheet" href="hurricane-map.css?v=enso4">
+        <link rel="stylesheet" href="hurricane-map.css?v=credit-top">
         <script src="hurricane-map.js?v=enso4" defer></script>
     </head>
     <body>
@@ -43,6 +43,7 @@
                     </div>
                     <!-- Atlantic storm-track illustration -->
                     <div class="map-wrap">
+                        <p class="map-note map-credit">North Atlantic · 2005–2024 · <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">IBTrACS</a></p>
                         <div class="hurricane-stage">
                             <div class="enso-filters" role="group" aria-label="Filter hurricanes by ENSO phase. With no filters selected, all tracks are shown." hidden>
                                 <button type="button" data-phase="el-nino" aria-pressed="false">El Niño</button>
@@ -53,7 +54,6 @@
                             <img class="atlantic-map" src="artwork/atlantic_tracks.svg?v=arial" alt="North Atlantic hurricane tracks from 2005 to 2024, with tracks of major landfall storms in orange" width="612" height="391">
                             <div class="storm-popup" aria-hidden="true" hidden><strong></strong><span class="storm-landfall"></span><span class="storm-peak"></span></div>
                         </div>
-                        <p class="map-note">North Atlantic · 2005–2024 · <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">IBTrACS</a></p>
                         <p class="map-note enso-method" hidden>ENSO phases from NOAA’s <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/">Aug–Oct ONI</a>: El Niño ≥ 0.5 °C, La Niña ≤ −0.5 °C; all others neutral.<br>
                             <span class="major-landfall-key">Highlighted</span> tracks indicate at least one major landfall.</p>
                     </div>
@@ -152,13 +152,13 @@
                                 </figcaption>
                             </figure>
                             <figure id="research-model" class="index-panel index-track-regimes">
-                                <a class="index-image" href="gallery/research-track-regimes-fig1.webp" target="_blank" rel="noopener" aria-label="Open full-size storm track figure">
-                                    <img src="gallery/research-track-regimes-fig1.webp" alt="Maps comparing six recurring Atlantic tropical cyclone track regimes in CESM climate simulations and ERA5 reanalysis" decoding="async" loading="lazy">
+                                <a class="index-image" href="gallery/research-track-regimes-cesm.webp" target="_blank" rel="noopener" aria-label="Open full-size CESM storm track figure">
+                                    <img src="gallery/research-track-regimes-cesm.webp" alt="Six Atlantic storm track regimes in CESM simulations, with a blue-to-red scale for fewer to more storms" width="1720" height="850" decoding="async" loading="lazy">
                                 </a>
                                 <figcaption>
                                     <h4>How storm tracks vary across seasons</h4>
-                                    <p>Simulated and reanalysis-based storms show recurring patterns in where Atlantic tropical cyclones travel. Those patterns help explain why a season can be busier in one region and quieter in another.</p>
-                                    <p class="index-credit">Six Atlantic storm track regimes in CESM simulations and ERA5 reanalysis. Figure 1 from Sullivan et al., submitted manuscript.</p>
+                                    <p>Simulated storms show recurring patterns in where Atlantic tropical cyclones travel. Those patterns help explain why a season can be busier in one region and quieter in another.</p>
+                                    <p class="index-credit">Six Atlantic storm track regimes in CESM simulations. Cropped from Figure 1 in Sullivan et al., submitted manuscript.</p>
                                     <a class="index-paper" href="https://doi.org/10.1029/2025GL116642">Related paper: Atlantic storm tracks over centuries</a>
                                 </figcaption>
                             </figure>

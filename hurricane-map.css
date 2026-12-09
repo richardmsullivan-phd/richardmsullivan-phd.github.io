@@ -1,3 +1,4 @@
+.map-note.map-credit { margin-top: 0; margin-bottom: 5px; text-align: right; }
 .hurricane-stage { position: relative; }
 .hurricane-stage .storm-map > g { pointer-events: none; }
 .storm-map .storm-target {
