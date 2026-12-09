@@ -345,6 +345,29 @@ a:focus-visible {
     font-size: 15px;
 }
 
+/* ===== ABOUT AND TEACHING BAND ===== */
+
+.about-teaching {
+    background-color: #E1E9E9;
+}
+
+.about-teaching h2 {
+    color: #183746;
+}
+
+.about-teaching h2::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 1px;
+    margin-bottom: 11px;
+    background-color: #A96E4E;
+}
+
+.about-teaching p {
+    color: #40565F;
+}
+
 /* ===== FOOTER ===== */
 
 .footer {
