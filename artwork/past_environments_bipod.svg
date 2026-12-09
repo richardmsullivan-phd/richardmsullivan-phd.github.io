@@ -48,7 +48,7 @@
 	
 		<text transform="matrix(1 0 0 1 28.8994 266.7998)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">SEDIMENTARY ARCHIVES</text>
 	
-		<text transform="matrix(1 0 0 1 28.8994 266.7998)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">CORE</text>
+		<text transform="matrix(1 0 0 1 102 277.7998)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">CORE</text>
 </g>
 <line display="none" fill="none" stroke="#A08462" stroke-width="0.25" x1="-157.325" y1="303.443" x2="-106.675" y2="303.443"/>
 <g id="Canoe">
