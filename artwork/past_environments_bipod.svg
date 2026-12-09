@@ -46,7 +46,7 @@
 <path stroke="#E9F3F0" stroke-width="2" d="M0,316.1h612"/>
 <g id="Labels">
 	
-		<text transform="matrix(1 0 0 1 28.8994 266.7998)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">SEDIMENTARY ARCHIVES</text>
+		<text transform="matrix(1 0 0 1 26 266.7998)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">SEDIMENTARY ARCHIVES</text>
 	
 		<text transform="matrix(1 0 0 1 343.4052 535.6553)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="3">CORE</text>
 </g>
