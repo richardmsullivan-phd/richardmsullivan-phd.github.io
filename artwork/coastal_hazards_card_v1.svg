@@ -2,8 +2,8 @@
 <!-- Generator: Adobe Illustrator 15.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 width="360px" height="190px" viewBox="0 0 360 190"
-	 enable-background="new 0 0 360 190" xml:space="preserve">
+	 width="366.081px" height="195.026px" viewBox="-6.081 -5.026 366.081 195.026"
+	 enable-background="new -6.081 -5.026 366.081 195.026" xml:space="preserve">
 <rect id="ocean" y="-5.026" fill="#DCE6E9" width="360" height="195.026"/>
 <g id="map" transform="scale(.304054054 .261707989)">
 	<g id="water-level-bands">
@@ -65,7 +65,7 @@
 			M248,608.003l15.001-10l11,7l-3.001,13.997l7,14.001l-10.999,9L252,638l-7-13L248,608.003z"/>
 	</g>
 </g>
-<text id="heading" transform="matrix(1 0 0 1 17 21)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.59" letter-spacing="1">COASTAL INUNDATION</text>
+<text id="heading" transform="matrix(1 0 0 1 17 21)" fill="#587577" font-family="'ArialMT'" font-size="9" letter-spacing="1">COASTAL INUNDATION</text>
 <g>
 	<path display="none" fill="#7DA3B1" d="M289.459,97.355l-6.385-1.047l-6.385,1.57l-6.082-1.309l-6.688,4.449l-7.905-0.262
 		l-6.689,3.141l-6.689-0.262l-5.777,2.355l-7.297-0.523l-6.081,4.188l-5.169-1.57l-3.04,3.664l-5.777-0.523l-3.345,4.187
@@ -98,18 +98,45 @@
 		l5.169,1.57l6.081-4.188l7.297,0.523l5.777-2.355l6.689,0.262l6.689-3.141l7.905,0.262l6.688-4.449l6.082,1.309l6.385-1.57
 		l6.385,1.047l6.689-2.879l4.419-3.043c-0.112-0.475-0.258-0.945-0.466-1.406C298.277,84.793,289.764,83.485,280.338,86.364z"/>
 	<path opacity="0.55" fill="#BA8475" d="M214.055,96.309c6.385-7.066,10.57-14.059,2.57-20.184
-		c-5.777-6.281-18.433-12.144-26.338-10.288C179.399,68.393,180,83.223,173.919,90.812c-0.445,0.596-0.906,1.18-1.363,1.768
-		l4.099,0.588l2.737-3.926l4.561,0.785l2.432-3.925l-0.304-5.234l4.257,1.309l1.52,4.188l4.258,2.617l3.04-3.14l-1.521-4.711
-		l2.736-1.832l3.346,3.402l3.344,0.785l4.257-4.449l3.04,1.047l1.825,3.926l-1.521,4.449l-3.041,2.617l-0.304,4.188l-3.345,3.141
-		l1.306,2.698C210.911,99.615,212.491,98.031,214.055,96.309z"/>
+		c-5.777-6.281-18.251-11.023-26.338-10.288c-17.37,1.58-30.825,16.806-39.742,21.639c-0.896,1.833,1.495,13.5,3.61,16.946
+		c1.501,2.446,6.39-1.709,8.209-5.234c1.043-2.021,4.433-0.734,4.923-1.177c3.337-3.011,5.49-5.716,5.268-5.431l4.099,0.588
+		l2.737-3.926l4.561,0.785l2.432-3.925l-0.304-5.234l4.257,1.309l1.52,4.188l4.258,2.617l3.04-3.14l-1.521-4.711l2.736-1.832
+		l3.346,3.402l3.344,0.785l4.257-4.449l3.04,1.047l1.825,3.926l-1.521,4.449l-3.041,2.617l-0.304,4.188l-3.345,3.141l-1.037,7.955
+		C208.568,104.872,212.491,98.031,214.055,96.309z"/>
 </g>
 <circle fill="#C28A64" stroke="#F7F4E9" stroke-width="1.5" cx="215.236" cy="109.919" r="5.669"/>
 <circle fill="#4F7790" stroke="#F7F4E9" stroke-width="1.5" cx="130.7" cy="113.136" r="5.669"/>
 <circle fill="#C28A64" stroke="#F7F4E9" stroke-width="1.5" cx="212.605" cy="37.964" r="5.669"/>
 <circle fill="#4F7790" stroke="#F7F4E9" stroke-width="1.5" cx="282.814" cy="97.473" r="5.669"/>
-<path display="none" fill="none" stroke="#000000" stroke-width="1.5" d="M23-14.109v251 M64.5-13.234v251 M107.027-15.359v251
-	 M150.354,234.975v-251 M192.5-15.901v251 M232.602-16.026v251 M277.146,230.975v-251 M-26.129,8.5h370.5 M-26.129,51.166h370.5
-	 M349.875,95h-370.5 M344.24,132.833h-370.5"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="23" y1="-14.109" x2="23" y2="236.891"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="64.5" y1="-13.234" x2="64.5" y2="237.766"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="107.027" y1="-15.359" x2="107.027" y2="235.641"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="150.354" y1="234.975" x2="150.354" y2="-16.026"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="192.5" y1="-15.901" x2="192.5" y2="235.1"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="232.602" y1="-16.026" x2="232.602" y2="234.975"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="277.146" y1="230.975" x2="277.146" y2="-20.026"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="-26.129" y1="8.5" x2="344.371" y2="8.5"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="-26.129" y1="51.166" x2="344.371" y2="51.166"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="349.875" y1="95" x2="-20.625" y2="95"/>
+<line display="none" fill="none" stroke="#000000" stroke-width="1.5" x1="344.24" y1="132.833" x2="-26.259" y2="132.833"/>
+<g>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="-2.25" y1="8.5" x2="202.75" y2="8.5"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="-2.25" y1="51.166" x2="218.273" y2="51.166"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="-2.25" y1="95" x2="104" y2="95"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="110.085" y1="95" x2="114.324" y2="95"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="125.108" y1="95" x2="168.142" y2="95"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="212.604" y1="95" x2="277.145" y2="95"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="-3.25" y1="132.833" x2="37.703" y2="132.833"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="23" y1="-2.5" x2="23" y2="136.48"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="64.5" y1="-2.5" x2="64.5" y2="128.498"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="107.027" y1="-2.5" x2="107.027" y2="66.293"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="150.354" y1="-2.5" x2="150.354" y2="107.467"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="192.5" y1="-2.5" x2="192.5" y2="86.759"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="232.602" y1="73" x2="232.602" y2="104.25"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="277.145" y1="71.75" x2="277.145" y2="93.629"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="295.136" y1="51.166" x2="298.537" y2="51.166"/>
+	<line fill="none" stroke="#FFFFFF" stroke-width="0.25" x1="277.146" y1="26.966" x2="277.146" y2="32.635"/>
+</g>
 <polygon display="none" fill="#D9CBB1" stroke="#8B8B7E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="
 	304.967,73.017 301.014,66.735 303.445,60.978 299.797,55.22 298.581,48.678 295.845,41.088 290.371,34.807 284.898,29.311 
 	280.033,26.433 273.648,25.124 267.567,26.694 266.352,30.62 270.305,34.284 275.777,32.975 280.338,35.592 285.203,39.256 
