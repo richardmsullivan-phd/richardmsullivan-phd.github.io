@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 15.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="612.053px" height="323px" viewBox="-0.022 234.5 612.053 323" enable-background="new -0.022 234.5 612.053 323"
+	 xml:space="preserve">
+<rect y="234.5" fill="#D8E5E2" width="612" height="323"/>
+<path fill="#C1A986" d="M0,322.9l136-5.1l45.9,23.8l45.9,130.9c52.134,31.733,103.134,33.434,153,5.1L436.9,345l42.5-27.2l132.6,5.1
+	V557.5H0V322.9z"/>
+<g id="Antecedent_geology" opacity="0.8">
+	<path id="host_horizon_1" fill="none" stroke="#A08462" stroke-width="1.4" stroke-linejoin="round" d="M0,368.8l106-3.3
+		c57.333-2.667,107-2.4,149,0.8s92.333,3.7,151,1.5l89-4.3l117,5.3"/>
+	<path id="host_horizon_2" fill="none" stroke="#A08462" stroke-width="1.4" stroke-linejoin="round" d="M0,399.401l112-2.601
+		c52.667-2.533,101.667-1.467,147,3.2s94,4.733,146,0.2l92-3.7l115,2.9"/>
+	<path id="host_horizon_3" fill="none" stroke="#A08462" stroke-width="1.4" stroke-linejoin="round" d="M0,435.1l128-3.399
+		c57.333,1.866,105.667,3.967,145,6.3c39.333,2.333,88.667,1.667,148-2l83-2.5l108,1.6"/>
+	<path id="host_horizon_4" fill="none" stroke="#A08462" stroke-width="1.4" stroke-linejoin="round" d="M0,497.6h130
+		c51.333-1.733,98.667-0.6,142,3.4c43.333,4,94.667,3.167,154-2.5l84-4.5l102-0.2"/>
+	<path id="host_horizon_5" fill="none" stroke="#A08462" stroke-width="1.4" stroke-linejoin="round" d="M0,535l125-2.5
+		c56.667-0.333,106,0.833,148,3.5s92,2.333,150-1l82-3l107,2.5"/>
+</g>
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="2.0664" y1="789.926" x2="2.0664" y2="788.926" gradientTransform="matrix(612 0 0 -181.5472 -958.384 143725.0313)">
+	<stop  offset="0" style="stop-color:#70B5C1"/>
+	<stop  offset="1" style="stop-color:#163F58"/>
+</linearGradient>
+<path fill="url(#SVGID_1_)" d="M0,316.1h612v6.8l-132.6-5.1L436.9,345L380.8,477.6c-49.866,28.334-100.866,26.636-153-5.1
+	l-45.9-130.9L136,317.8L0,322.9V316.1z"/>
+<g id="Basin_sediments">
+	<path id="sediment_layer_1" fill="#C8BCA4" d="M227.8,472.5c52.134,31.733,103.134,33.434,153,5.1C360,499,333,509.5,306,509
+		C285,508,260,503,227.8,472.5z"/>
+	<path id="sediment_layer_2" fill="#B4A791" d="M227.8,472.5C260,503,285,508,306,509c27,0.5,54-10,74.8-31.4
+		C362,507,335,520,306,520C278,520,253,512,227.8,472.5z"/>
+	<path id="sediment_layer_3" fill="#998B78" d="M227.8,472.5C253,512,278,520,306,520c29,0,56-13,74.8-42.4C363,513,335,525,306,525
+		S251,518,227.8,472.5z"/>
+	<path id="sediment_layer_4" fill="#C2B59E" d="M227.8,472.5C251,518,277,525,306,525s57-12,74.8-47.4C364,521,337,537,306,537
+		C276,537,249,529,227.8,472.5z"/>
+	<path id="sediment_layer_5" fill="#A59A86" d="M227.8,472.5C249,529,276,537,306,537c31,0,58-16,74.8-59.4C369,535,341,553,306,553
+		S243,540,227.8,472.5z"/>
+	
+		<path id="depositional_horizon_1" opacity="0.65" fill="none" stroke="#8F806C" stroke-width="0.75" enable-background="new    " d="
+		M227.8,472.5C260,503,285,508,306,509c27,0.5,54-10,74.8-31.4"/>
+	
+		<path id="depositional_horizon_2" opacity="0.65" fill="none" stroke="#8F806C" stroke-width="0.75" enable-background="new    " d="
+		M227.8,472.5C253,512,278,520,306,520c29,0,56-13,74.8-42.4"/>
+	
+		<path id="depositional_horizon_3" opacity="0.65" fill="none" stroke="#8F806C" stroke-width="0.75" enable-background="new    " d="
+		M227.8,472.5C251,518,277,525,306,525s57-12,74.8-47.4"/>
+	
+		<path id="depositional_horizon_4" opacity="0.65" fill="none" stroke="#8F806C" stroke-width="0.75" enable-background="new    " d="
+		M227.8,472.5C249,529,276,537,306,537c31,0,58-16,74.8-59.4"/>
+	<path id="basal_contact" fill="none" stroke="#8F806C" stroke-width="1.5" d="M227.8,472.5C243,540,271,553,306,553
+		s63-18,74.8-75.4"/>
+</g>
+<g id="Core">
+	<path stroke="#F5F3E7" stroke-width="4" d="M306,316.1v202.302"/>
+	<line fill="none" stroke="#BABAB3" stroke-width="2" x1="306" y1="256.833" x2="306" y2="474.2"/>
+	<rect x="299.2" y="474.2" fill="#E3D2AD" stroke="#6C6E67" width="13.6" height="73.1"/>
+	<path stroke="#907755" d="M299.2,489.5h13.6 M299.2,508.2h13.6 M299.2,523.5h13.6"/>
+</g>
+<path stroke="#E9F3F0" stroke-width="2" d="M0,316.1h612"/>
+<line display="none" fill="none" stroke="#A08462" stroke-width="0.25" x1="-157.325" y1="303.443" x2="-106.675" y2="303.443"/>
+<g id="Canoe" transform="translate(306 0) scale(1.12 1) translate(-306 0)">
+	<g>
+		<path fill="#9DA9AC" stroke="#65777C" stroke-width="0.9" d="M340.398,306.475c-0.459,1.563-0.916,3.123-1.365,4.693
+			c-0.698,2.431-1.292,5.45-2.237,7.628c-0.621,1.431-5.912,4.687-6.319,4.687c-0.396,0-5.532-2.966-6.197-4.492
+			c-0.973-2.227-1.625-5.366-2.356-7.831c-0.129-0.428-1.29-4.604-1.366-4.686C320.561,306.475,340.398,306.475,340.398,306.475z"/>
+		<line fill="none" stroke="#64777A" stroke-width="0.55" x1="330.476" y1="323.483" x2="330.476" y2="310.837"/>
+	</g>
+	<g id="Canoe_1_">
+		<path fill="#9DA9AC" stroke="#65777C" stroke-width="0.9" d="M292.047,306.475c-0.458,1.563-0.916,3.123-1.365,4.693
+			c-0.698,2.431-1.291,5.45-2.237,7.628c-0.62,1.431-5.913,4.687-6.318,4.687c-0.396,0-5.535-2.966-6.2-4.492
+			c-0.972-2.227-1.625-5.366-2.356-7.831c-0.127-0.428-1.29-4.604-1.364-4.686C272.209,306.475,292.047,306.475,292.047,306.475z"/>
+		<line fill="none" stroke="#64777A" stroke-width="0.55" x1="282.126" y1="323.483" x2="282.126" y2="310.837"/>
+	</g>
+	
+		<line fill="none" stroke="#64777A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" x1="306" y1="265.417" x2="282.126" y2="306.347"/>
+	
+		<line fill="none" stroke="#64777A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" x1="306.104" y1="265.542" x2="329.633" y2="306.347"/>
+	<line fill="none" stroke="#907755" stroke-width="2" x1="261.621" y1="306.492" x2="350.378" y2="306.492"/>
+	<rect x="303.874" y="264.833" fill="#64777A" width="4.252" height="0.85"/>
+</g>
+<g id="Labels_1_">
+	
+		<text transform="matrix(1 0 0 1 6.2432 272.2678)" fill="#587577" font-family="'Arial-BoldMT'" font-size="18" letter-spacing="2">SEDIMENTARY ARCHIVES</text>
+	
+		<text transform="matrix(1 0 0 1 325.7227 544.0667)" fill="#587577" font-family="'Arial-BoldMT'" font-size="18" letter-spacing="2">CORE</text>
+</g>
+</svg>
