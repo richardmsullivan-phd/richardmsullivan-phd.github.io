@@ -81,8 +81,8 @@
 </g>
 <g id="Labels_1_">
 	
-		<text transform="matrix(1 0 0 1 6.2432 272.2678)" fill="#587577" font-family="'Arial-BoldMT'" font-size="18" letter-spacing="2">SEDIMENTARY ARCHIVES</text>
+		<text transform="matrix(1 0 0 1 6.2432 272.2678)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="2">SEDIMENTARY ARCHIVES</text>
 	
-		<text transform="matrix(1 0 0 1 325.7227 544.0667)" fill="#587577" font-family="'Arial-BoldMT'" font-size="18" letter-spacing="2">CORE</text>
+		<text transform="matrix(1 0 0 1 325.7227 544.0667)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" letter-spacing="2">CORE</text>
 </g>
 </svg>
