@@ -2,8 +2,8 @@
 <!-- Generator: Adobe Illustrator 15.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-	 width="366.081px" height="195.026px" viewBox="-6.081 -5.026 366.081 195.026"
-	 enable-background="new -6.081 -5.026 366.081 195.026" xml:space="preserve">
+	 width="360px" height="190px" viewBox="0 0 360 190"
+	 enable-background="new 0 0 360 190" xml:space="preserve">
 <rect id="ocean" y="-5.026" fill="#DCE6E9" width="360" height="195.026"/>
 <g id="map" transform="scale(.304054054 .261707989)">
 	<g id="water-level-bands">
@@ -65,7 +65,7 @@
 			M248,608.003l15.001-10l11,7l-3.001,13.997l7,14.001l-10.999,9L252,638l-7-13L248,608.003z"/>
 	</g>
 </g>
-<text id="heading" transform="matrix(1 0 0 1 17 21)" fill="#587577" font-family="'ArialMT'" font-size="9" letter-spacing="1">COASTAL INUNDATION</text>
+<text id="heading" transform="matrix(1 0 0 1 17 21)" fill="#587577" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.59" letter-spacing="1">COASTAL INUNDATION</text>
 <g>
 	<path display="none" fill="#7DA3B1" d="M289.459,97.355l-6.385-1.047l-6.385,1.57l-6.082-1.309l-6.688,4.449l-7.905-0.262
 		l-6.689,3.141l-6.689-0.262l-5.777,2.355l-7.297-0.523l-6.081,4.188l-5.169-1.57l-3.04,3.664l-5.777-0.523l-3.345,4.187
