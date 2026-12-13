@@ -103,7 +103,7 @@ a:focus-visible {
     min-height: 470px;
     padding-top: 28px;
     padding-bottom: 40px;
-    gap: 0;
+    column-gap: 40px;
 }
 
 .hero-copy {
