@@ -274,6 +274,67 @@ a:focus-visible {
     display: block;
 }
 
+/* ===== RESEARCH CARD PHOTO REVEALS ===== */
+
+/* The original illustration determines the image size; the photo overlays it. */
+.research-card .art {
+    position: relative;
+}
+
+.research-card .art-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease-in-out;
+}
+
+.research-card .art-hover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Keep the complete Atlantic basin in view, including the easternmost storms. */
+.research-card .art-hover-satellite img {
+    object-fit: contain;
+    background: var(--ocean-deep);
+}
+
+.research-card .art-credit {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    padding: 2px 5px;
+    border-radius: 2px;
+    background: #0c2431dd;
+    color: white;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+/* Avoid sticky hover states on touchscreens. */
+@media (hover: hover) and (pointer: fine) {
+    .research-card:hover .art-hover {
+        opacity: 1;
+    }
+}
+
+.research-card:focus-visible .art-hover {
+    opacity: 1;
+}
+
+.research-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .research-card .art-hover {
+        transition: none;
+    }
+}
+
 .research-card .kicker {
     font-size: 10px;
     letter-spacing: .15em;
