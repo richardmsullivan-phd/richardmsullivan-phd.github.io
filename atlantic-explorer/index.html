@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../favicon.ico?v=white-storm" />
+    <meta name="description" content="Explore Atlantic storm tracks from 1950 to 2024 by season, hurricane status, and the phases of ENSO, PDO, AMO, and NAO." />
+    <title>Atlantic Storm Track Explorer | Richard M. Sullivan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="dark" id="top">
+        <div class="wrap">
+            <!-- Site name and main navigation -->
+            <div class="top">
+                <a href="../" class="brand">RICHARD M. SULLIVAN <span style="font-weight:400;letter-spacing:.03em"> / Ph.D.</span></a>
+                <nav class="nav" aria-label="Main navigation">
+                    <a href="../">Home</a>
+                    <a href="../#research">Research</a>
+                    <a href="./" aria-current="page">Track Explorer</a>
+                    <a href="https://scholar.google.com/citations?user=DAk1LXgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications</a>
+                    <a href="../#teaching">Teaching</a>
+                    <a href="../#about">About</a>
+                    <a href="#contact">Contact</a>
+                    <a href="../Richard-Sullivan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Atlantic Storm Track Explorer</h1>
+        <a href="#methods" class="source">Data &amp; methods <span aria-hidden="true">↓</span></a>
+      </div>
+      <div id="atlas">
+        <div class="layout">
+          <button id="fold" aria-expanded="false">Season &amp; climate filters</button>
+          <aside>
+            <div class="row">
+              <h2>Explore seasons</h2>
+              <button id="reset" class="link">Reset all</button>
+            </div>
+            <label for="season">Season</label>
+            <select id="season">
+              <option value="">Compare by phase</option>
+            </select>
+            <div id="filters">
+              <h3>Climate modes</h3>
+              <p class="small">August–October · All selected phases must match.</p>
+              <div id="modes"></div>
+              <button class="example" id="example">Try a phase combination</button>
+            </div>
+            <div class="group">
+              <h3>Map layers</h3>
+              <label class="check"
+                ><input type="checkbox" id="hurricanes" checked /><i class="line orange"></i
+                >Hurricanes</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="others" checked /><i class="line blue"></i>Non-hurricanes</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="countries" /><i class="line country"></i>Country
+                borders</label
+              >
+            </div>
+            <div class="group">
+              <label for="hover">Storm details on hover</label>
+              <select id="hover">
+                <option value="auto">Automatic</option>
+                <option value="on">Always on</option>
+                <option value="off">Off</option>
+              </select>
+              <p id="hint" class="small"></p>
+            </div>
+          </aside>
+          <section class="visual" aria-label="Storm map and data">
+            <div class="maptop row">
+              <div id="count" aria-live="polite"></div>
+              <div class="search">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <circle cx="8.5" cy="8.5" r="6" />
+                  <path d="m13 13 5 5" />
+                </svg>
+                <input
+                  type="search"
+                  id="search"
+                  placeholder="Find a storm or year"
+                  autocomplete="off"
+                  aria-label="Find a storm by name, ID or year across all seasons"
+                  aria-controls="results"
+                  aria-expanded="false"
+                />
+                <div id="results" hidden></div>
+              </div>
+            </div>
+            <div id="map">
+              <canvas id="base" aria-hidden="true"></canvas>
+              <canvas
+                id="front"
+                tabindex="0"
+                aria-label="Atlantic storm tracks. Use arrow keys to pan, plus or minus to zoom and Home to reset. Search for a storm to inspect its observations."
+              ></canvas>
+              <div class="tools">
+                <button id="plus" aria-label="Zoom in" title="Zoom in">+</button>
+                <button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
+                <button id="home" aria-label="Return to Atlantic extent" title="Atlantic extent">
+                  <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" /></svg>
+                </button>
+                <button id="full" aria-label="Full screen" title="Full screen">
+                  <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></svg>
+                </button>
+              </div>
+              <div id="badge" hidden></div>
+              <div id="tip" hidden></div>
+              <div id="empty" hidden></div>
+              <div id="coords"></div>
+              <div id="zoom"></div>
+            </div>
+            <div class="under row">
+              <span id="instruction">Scroll to zoom · Drag to pan · Click a track to inspect</span>
+              <span id="visible"></span>
+            </div>
+            <section id="detail" aria-label="Selected storm" hidden>
+              <div class="row">
+                <h2 id="stormTitle"></h2>
+                <div class="controls">
+                  <button id="fit" class="link">Fit track</button>
+                  <button id="close" aria-label="Deselect storm">×</button>
+                </div>
+              </div>
+              <div id="metadata"></div>
+              <div class="detailgrid">
+                <div id="summary"></div>
+                <div>
+                  <div id="readout"></div>
+                  <canvas
+                    id="chart"
+                    aria-label="Wind and pressure along the Atlantic track"
+                  ></canvas>
+                  <input id="step" aria-label="Best-track position" type="range" min="0" step="1" />
+                  <div id="dates" class="row"></div>
+                </div>
+              </div>
+            </section>
+            <div id="matchbox">
+              <p id="notice" hidden></p>
+              <details id="matching">
+                <summary id="yearsummary"></summary>
+                <div id="years"></div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="track-key" aria-labelledby="key-title">
+        <h2 id="key-title">How to read the tracks</h2>
+        <p>
+          Each storm keeps one color along its entire Atlantic track.
+          <strong>Hurricanes</strong> (orange) reached maximum sustained winds of at least
+          64 knots (74 mph) while tropical.
+          <strong>Non-hurricanes</strong> (blue) include tropical depressions, tropical
+          storms and subtropical systems that never met that threshold while tropical
+          in the Atlantic. Winds of 64 knots or more during a subtropical or extratropical
+          stage alone do not qualify.
+        </p>
+      </section>
+
+      <details id="methods">
+        <summary>Data &amp; methods</summary>
+        <div class="notes">
+          <div>
+            <h2>Climate and seasons</h2>
+            <p>
+              Choose a year to see its four August–October phases. Change a phase to compare
+              seasons. The filters apply to the whole season, including storms outside
+              August–October. Small samples and overlapping climate influences limit causal
+              interpretation.
+            </p>
+            <p>
+              <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt">ENSO</a> uses the
+              August–October Oceanic Niño Index. El Niño begins at +0.5 °C and La Niña at −0.5 °C or
+              below. This seasonal threshold differs from the multi-season event definition.
+            </p>
+            <p>
+              The sign of the seasonal mean determines each remaining phase. Sources include the
+              <a href="https://psl.noaa.gov/data/timeseries/month/PDO/">ensemble PDO</a>,
+              <a href="https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.amo.dat"
+                >ERSSTv5 North Atlantic SST anomaly (AMO)</a
+              >
+              and <a href="https://www.cpc.ncep.noaa.gov/data/teledoc/nao.shtml">CPC NAO</a>. This
+              AMO series includes the warming trend.
+            </p>
+          </div>
+          <div>
+            <h2>Storm observations</h2>
+            <p>
+              <a href="https://www.ncei.noaa.gov/products/international-best-track-archive"
+                >NOAA IBTrACS v04r01</a
+              >
+              · 1950–2024. The 1,193 Atlantic tracks include tropical and
+              subtropical storms and depressions. The full Atlantic portions include precursor and
+              post-tropical stages. Track density also reflects sample size and changes in observing
+              practices.
+            </p>
+            <p>
+              Times are UTC. Positions include interpolated best-track points. The chart uses U.S.
+              wind (kt) and central pressure (hPa) for all Atlantic stages. A dash marks unavailable
+              data. The track color uses peak tropical wind. Tropical stages
+              include U.S. status codes HU, TS and TD, with IBTrACS nature TS used when
+              U.S. status is missing. Estimated tropical duration sums the
+              intervals starting at tropical positions, excluding subtropical stages and any time
+              beyond the last Atlantic record. Landfalls use explicit U.S. record flags (L) at any
+              stage, with the highest available flagged wind shown. Missing flags do not rule out a
+              crossing. A modern shoreline and a reconstructed track may disagree.
+            </p>
+            <p>
+              <a href="https://www.soest.hawaii.edu/wessel/gshhg/">GSHHS shorelines</a> by Wessel
+              and Smith, distributed with Basemap data 2.0, clipped and simplified for this map.
+              Low, intermediate and high detail appear at increasing zoom. Optional country
+              boundaries are from Basemap. The map uses a cylindrical projection. Coordinates under
+              the pointer are approximate. See the shoreline
+              <a href="COPYING.LESSER.txt">LGPL</a> and <a href="COPYING.txt">GPL</a> terms.
+            </p>
+          </div>
+        </div>
+      </details>
+    </main>
+    <footer id="contact" class="footer">
+        <div class="wrap">
+            <div>
+                <span>Richard M. Sullivan · Lehigh University</span><br>
+                <span>© 2026 Richard Sullivan. All rights reserved.</span> &nbsp;·&nbsp; <a href="../reuse.html">Reuse</a>
+            </div>
+            <span><a href="mailto:ris625@lehigh.edu">Contact</a> &nbsp;·&nbsp; <a href="https://orcid.org/0000-0002-7419-1159" target="_blank" rel="noopener">ORCID</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+        </div>
+    </footer>
+    <script src="tracks.js"></script>
+    <script src="shore.js"></script>
+    <script src="borders.js"></script>
+    <script src="explorer.js"></script>
+  </body>
+</html>

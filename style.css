@@ -418,6 +418,14 @@ a:focus-visible {
 
 /* ===== TABLET AND SMALL DESKTOP ===== */
 
+/* Keep the full navigation together on smaller laptops. */
+@media (min-width: 851px) and (max-width: 980px) {
+    .top .nav {
+        column-gap: 14px;
+        row-gap: 6px;
+    }
+}
+
 @media (max-width:850px) {
     .wrap {
         padding-left: 24px;
