@@ -593,10 +593,10 @@ function overlay() {
   g.save();
   g.translate(shiftX, shiftY);
   g.lineJoin = g.lineCap = "round";
-  g.lineWidth = 4.8;
+  g.lineWidth = selected ? 3.8 : 4.8;
   g.strokeStyle = "#071d2dba";
   g.stroke(s.path);
-  g.lineWidth = 2.5;
+  g.lineWidth = selected ? 1.8 : 2.5;
   g.strokeStyle = "#ffe192";
   g.stroke(s.path);
   g.restore();
@@ -609,7 +609,7 @@ function overlay() {
       y = Y(p[1]);
     if (!inside(x, y)) continue;
     if (!last || Math.hypot(x - last[0], y - last[1]) >= 9 || p[6]) {
-      dot(g, x, y, p[6] ? 3.6 : 2.1, p[6] ? "#ff8242" : "#ffe192", "#172f40");
+      dot(g, x, y, p[6] ? 3.6 : 2.45, p[6] ? "#ff8242" : "#ffe192", "#172f40");
       last = [x, y];
     }
   }
