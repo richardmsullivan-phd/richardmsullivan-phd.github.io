@@ -15,7 +15,9 @@
         <script src="hurricane-map.js?v=enso4" defer></script>
         <script data-goatcounter="https://richardmsullivan.goatcounter.com/count"
                 async src="https://gc.zgo.at/count.js"></script>
-    </head>
+      <link rel="stylesheet" href="/research-nav.css?v=1">
+  <script src="/research-nav.js?v=1" defer></script>
+</head>
     <body>
         <a class="skip" href="#research">Skip to content</a>
 
@@ -26,7 +28,15 @@
                 <div class="top">
                     <a href="#home" class="brand">RICHARD M. SULLIVAN <span style="font-weight:400;letter-spacing:.03em"> / Ph.D.</span></a>
                     <nav class="nav" aria-label="Main navigation">
-                        <a href="#research">Research</a>
+                        <div class="research-dropdown">
+                            <a href="#research">Research</a>
+                            <button class="research-toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu"></button>
+                            <div class="research-menu" id="research-menu" hidden>
+                                <a href="/paleo-environments/">Paleo Environments</a>
+                                <a href="/climate-and-storms/">Climate &amp; Storms</a>
+                                <a href="/coastal-hazards/">Coastal Hazards</a>
+                            </div>
+                        </div>
                         <a href="atlantic-explorer/">Track Explorer</a>
                         <a href="https://scholar.google.com/citations?user=DAk1LXgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications</a>
                         <a href="#teaching">Teaching</a>
@@ -108,7 +118,7 @@
                         <!-- Coastal hazards -->
                         <a class="research-card" href="coastal-hazards/">
                             <div class="art">
-                                <img src="artwork/coastal_hazards_card_v3_1.svg?v=font-match" alt="Schematic map of coastal inundation around Cape Cod" width="360" height="190">
+                                <img src="artwork/coastal_hazards_card_v3_1.svg?v=font-match-20270102" alt="Schematic map of coastal inundation around Cape Cod" width="360" height="190">
                                 <div class="art-hover">
                                     <img src="gallery/Sandy_House.png" alt="Damage to a New York coastal community following Hurricane Sandy" loading="lazy" decoding="async">
                                 </div>

@@ -215,6 +215,8 @@ main {
   </style>
   <script data-goatcounter="https://richardmsullivan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="/research-nav.css?v=1">
+  <script src="/research-nav.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -225,7 +227,15 @@ main {
           <a href="https://richardmsullivan.com/" class="brand">RICHARD M. SULLIVAN <span> / Ph.D.</span></a>
           <nav class="nav" aria-label="Main navigation">
             <a href="https://richardmsullivan.com/">Home</a>
-            <a href="https://richardmsullivan.com/#research" aria-current="location">Research</a>
+            <div class="research-dropdown">
+                <a href="https://richardmsullivan.com/#research" aria-current="location">Research</a>
+                <button class="research-toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu"></button>
+                <div class="research-menu" id="research-menu" hidden>
+                    <a href="/paleo-environments/">Paleo Environments</a>
+                    <a href="/climate-and-storms/">Climate &amp; Storms</a>
+                    <a href="/coastal-hazards/" aria-current="page">Coastal Hazards</a>
+                </div>
+            </div>
             <a href="https://richardmsullivan.com/atlantic-explorer/">Track Explorer</a>
             <a href="https://scholar.google.com/citations?user=DAk1LXgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications</a>
             <a href="https://richardmsullivan.com/#teaching">Teaching</a>

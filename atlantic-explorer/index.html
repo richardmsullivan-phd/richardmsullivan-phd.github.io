@@ -7,7 +7,9 @@
     <meta name="description" content="Explore Atlantic storm tracks from 1950 to 2024 by season, hurricane status, and the phases of ENSO, PDO, AMO, and NAO." />
     <title>Atlantic Storm Track Explorer | Richard M. Sullivan</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+    <link rel="stylesheet" href="/research-nav.css?v=1">
+  <script src="/research-nav.js?v=1" defer></script>
+</head>
   <body>
     <header class="dark" id="top">
         <div class="wrap">
@@ -16,7 +18,15 @@
                 <a href="../" class="brand">RICHARD M. SULLIVAN <span style="font-weight:400;letter-spacing:.03em"> / Ph.D.</span></a>
                 <nav class="nav" aria-label="Main navigation">
                     <a href="../">Home</a>
-                    <a href="../#research">Research</a>
+                    <div class="research-dropdown">
+                        <a href="../#research">Research</a>
+                        <button class="research-toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu"></button>
+                        <div class="research-menu" id="research-menu" hidden>
+                            <a href="/paleo-environments/">Paleo Environments</a>
+                            <a href="/climate-and-storms/">Climate &amp; Storms</a>
+                            <a href="/coastal-hazards/">Coastal Hazards</a>
+                        </div>
+                    </div>
                     <a href="./" aria-current="page">Track Explorer</a>
                     <a href="https://scholar.google.com/citations?user=DAk1LXgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications</a>
                     <a href="../#teaching">Teaching</a>

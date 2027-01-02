@@ -17,7 +17,9 @@
             .reuse-copy h1 { font: 400 clamp(2rem, 6vw, 3rem)/1.12 var(--serif); margin: 0 0 1.5rem; }
             .reuse-copy p { line-height: 1.65; }
         </style>
-    </head>
+      <link rel="stylesheet" href="/research-nav.css?v=1">
+  <script src="/research-nav.js?v=1" defer></script>
+</head>
     <body>
         <a class="skip" href="#main">Skip to content</a>
         <header class="dark">
@@ -25,6 +27,15 @@
                 <a href="./" class="brand">RICHARD M. SULLIVAN <span style="font-weight:400;letter-spacing:.03em"> / Ph.D.</span></a>
                 <nav class="nav" aria-label="Main navigation">
                     <a href="./">Home</a>
+                    <div class="research-dropdown">
+                        <a href="/#research">Research</a>
+                        <button class="research-toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu"></button>
+                        <div class="research-menu" id="research-menu" hidden>
+                            <a href="/paleo-environments/">Paleo Environments</a>
+                            <a href="/climate-and-storms/">Climate &amp; Storms</a>
+                            <a href="/coastal-hazards/">Coastal Hazards</a>
+                        </div>
+                    </div>
                 </nav>
             </div>
         </header>
