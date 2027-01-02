@@ -69,6 +69,9 @@
                 ><input type="checkbox" id="others" checked /><i class="line blue"></i>Non-hurricanes</label
               >
               <label class="check"
+                ><input type="checkbox" id="landfalls" /><i class="landfall-symbol"></i>Recorded landfalls</label
+              >
+              <label class="check"
                 ><input type="checkbox" id="countries" /><i class="line country"></i>Country
                 borders</label
               >
@@ -116,7 +119,7 @@
               <canvas
                 id="front"
                 tabindex="0"
-                aria-label="Atlantic storm tracks. Use arrow keys to pan, plus or minus to zoom and Home to reset. Search for a storm to inspect its observations."
+                aria-label="Atlantic storm tracks and recorded landfalls. Use arrow keys to pan, plus or minus to zoom and Home to reset. Search for a storm to inspect its observations."
               ></canvas>
               <div class="tools">
                 <button id="plus" aria-label="Zoom in" title="Zoom in">+</button>
@@ -180,6 +183,13 @@
           storms and subtropical systems that never met that threshold while tropical
           in the Atlantic. Winds of 64 knots or more during a subtropical or extratropical
           stage alone do not qualify.
+        </p>
+        <p>
+          <strong>Recorded landfalls</strong> (gold circles) show positions explicitly flagged as
+          landfalls in IBTrACS (USA_RECORD = L), regardless of storm intensity or stage. They are
+          drawn independently of the track layers. These records have not been independently
+          validated against the coastline; unflagged crossings may be missing. Counts represent
+          flagged landfall records, not unique storms.
         </p>
       </section>
 

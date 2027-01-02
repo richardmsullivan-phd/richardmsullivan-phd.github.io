@@ -79,9 +79,13 @@ for (const s of storms) {
 }
 const yearsList = Object.keys(years).map(Number).reverse();
 let year = null,
+  matchingStorms = [],
   filtered = [],
+  landfallEvents = [],
+  visibleLandfalls = [],
   selected = null,
   hover = null,
+  hoverLandfallIndex = null,
   point = 0,
   enabled = false;
 let W = 0,
@@ -114,7 +118,11 @@ const tracksLayer = document.createElement("canvas");
 tracksLayer.id = "context-tracks";
 tracksLayer.setAttribute("aria-hidden", "true");
 base.after(tracksLayer);
-const layers = [base, tracksLayer];
+const landfallsLayer = document.createElement("canvas");
+landfallsLayer.id = "recorded-landfalls";
+landfallsLayer.setAttribute("aria-hidden", "true");
+tracksLayer.after(landfallsLayer);
+const layers = [base, tracksLayer, landfallsLayer];
 front.style.cursor = "default";
 let centerX,
   centerY,
@@ -158,6 +166,23 @@ function chooseYear(y) {
   if (y) modes.forEach((m, i) => ($(m).value = years[y].m[i]));
   filter();
 }
+const trackEnabled = (s) => $(s.h ? "hurricanes" : "others").checked;
+const anyTracksEnabled = () => $("hurricanes").checked || $("others").checked;
+function updateEmpty(n = filtered.length, l = landfallEvents.length) {
+  const tracks = anyTracksEnabled(), landfalls = $("landfalls").checked;
+  $("empty").hidden = !!(n || l);
+  if (n || l) return;
+  if (!matchingStorms.length) {
+    $("empty").textContent = "No matching storms. Try a broader phase selection.";
+  } else if (!tracks && !landfalls) {
+    $("empty").textContent = "No storm layers selected. Turn on tracks or recorded landfalls.";
+  } else {
+    const label = tracks && landfalls ? "tracks or recorded landfalls" : tracks ? "tracks" : "recorded landfalls";
+    $("empty").textContent = filtered.length || landfallEvents.length
+      ? "No " + label + " in view. Use the home button to return to the Atlantic."
+      : "No " + label + " match the selected layers.";
+  }
+}
 function filter(keep = false) {
   deselect();
   $("season").value = year || "";
@@ -168,10 +193,12 @@ function filter(keep = false) {
     return $(m).value;
   });
   const matches = yearsList.filter((y) => phases.every((v, i) => !v || v === years[y].m[i]));
-  filtered = storms.filter(
-    (s) =>
-      (year ? year === s.y : matches.includes(s.y)) && $(s.h ? "hurricanes" : "others").checked,
-  );
+  matchingStorms = storms.filter((s) => year ? year === s.y : matches.includes(s.y));
+  filtered = matchingStorms.filter(trackEnabled);
+  // Landfalls use the climate/year cohort, not the enabled track categories.
+  landfallEvents = $("landfalls").checked
+    ? matchingStorms.flatMap((s) => s.lands.map((p) => ({ s, p, index: s.pts.indexOf(p) })))
+    : [];
   $("count").innerHTML =
     (year
       ? "Season " + year
@@ -182,6 +209,10 @@ function filter(keep = false) {
     filtered.length.toLocaleString("en-US") +
     " track" +
     (filtered.length === 1 ? "" : "s") +
+    ($("landfalls").checked
+      ? " &nbsp;·&nbsp; " + landfallEvents.length.toLocaleString("en-US") +
+        " recorded landfall" + (landfallEvents.length === 1 ? "" : "s")
+      : "") +
     "</span>";
   $("example").textContent = year ? "Compare seasons with these phases" : "Try a phase combination";
   $("yearsummary").textContent =
@@ -199,10 +230,7 @@ function filter(keep = false) {
   if (!keep) $("matching").open = matches.length <= 12;
   $("notice").hidden = !!year || matches.length >= 5 || !matches.length;
   $("notice").textContent = "Small sample. Interpret these seasons with care.";
-  $("empty").hidden = !!filtered.length;
-  $("empty").textContent = matches.length
-    ? "No tracks in the selected layers. Try another layer."
-    : "No matching seasons. Try a broader phase selection.";
+  updateEmpty();
   draw();
 }
 $("season").onchange = (e) => chooseYear(+e.target.value || null);
@@ -213,7 +241,7 @@ $("example").onclick = () => {
   }
   chooseYear(null);
 };
-for (const id of ["hurricanes", "others"]) $(id).onchange = () => filter(true);
+for (const id of ["hurricanes", "others", "landfalls"]) $(id).onchange = () => filter(true);
 $("hover").onchange = () => {
   clearHover();
   updateHover();
@@ -221,7 +249,7 @@ $("hover").onchange = () => {
 $("reset").onclick = () => {
   modes.forEach((m) => ($(m).value = ""));
   $("hurricanes").checked = $("others").checked = true;
-  $("countries").checked = false;
+  $("landfalls").checked = $("countries").checked = false;
   $("hover").value = "auto";
   hideSearch();
   home();
@@ -334,6 +362,7 @@ function schedulePan() {
 function requestDraw() {
   $("tip").hidden = true;
   hover = null;
+  hoverLandfallIndex = null;
   if (frame) cancelAnimationFrame(frame);
   frame = requestAnimationFrame(() => {
     frame = 0;
@@ -496,15 +525,34 @@ function nearest(x, y, radius = 6, only = null) {
     }
   return hit;
 }
+function nearestLandfall(x, y, radius = 6, only = null) {
+  let best = radius * radius, hit = null;
+  for (const event of visibleLandfalls) {
+    if (only && event.s !== only) continue;
+    const d2 = (event.x - x) ** 2 + (event.y - y) ** 2;
+    if (d2 <= best) {
+      best = d2;
+      hit = event;
+    }
+  }
+  return hit;
+}
+function hitTargetText() {
+  const tracks = anyTracksEnabled(), landfalls = $("landfalls").checked;
+  return tracks && landfalls ? "a track or landfall" : tracks ? "a track" : landfalls ? "a landfall" : "";
+}
 function updateHover() {
   // A sparse regional view can support hover even with many seasons selected.
+  const target = hitTargetText();
   const auto = !!year || visible.length <= 100 || (visible.length <= 250 && density < 0.78);
-  enabled = $("hover").value === "on" || ($("hover").value === "auto" && auto);
-  $("hint").textContent = enabled
-    ? "Hover to preview. Click or tap to pin a storm."
-    : $("hover").value === "off"
-      ? "Click or tap a track to inspect it."
-      : "Hover paused in dense views. Zoom in or choose a season.";
+  enabled = !!target && ($("hover").value === "on" || ($("hover").value === "auto" && auto));
+  $("hint").textContent = !target
+    ? "Enable a storm layer to inspect storms."
+    : enabled
+      ? "Hover to preview. Click or tap to pin a storm."
+      : $("hover").value === "off"
+        ? "Click or tap " + target + " to inspect it."
+        : "Hover paused in dense views. Zoom in or choose a season.";
 }
 let density = 0;
 function draw() {
@@ -566,12 +614,20 @@ function draw() {
     for (const s of paddedTracks) if (s.h === h) g.stroke(s.path);
   }
   g.globalAlpha = 1;
-  $("zoom").textContent = z.toFixed(1) + "×";
-  $("visible").textContent = n.toLocaleString("en-US") + " in view";
-  if (filtered.length) {
-    $("empty").hidden = !!n;
-    $("empty").textContent = "No tracks in view. Use the home button to return to the Atlantic.";
+  // An independent canvas keeps landfalls visible even when tracks are hidden or faded.
+  const markers = pen(landfallsLayer);
+  markers.clearRect(0, 0, W + 2 * panMargin, H + 2 * panMargin);
+  markers.translate(panMargin, panMargin);
+  visibleLandfalls = [];
+  for (const event of landfallEvents) {
+    const x = X(event.p[0]), y = Y(event.p[1]);
+    if (x < -panMargin || x > W + panMargin || y < -panMargin || y > H + panMargin) continue;
+    dot(markers, x, y, z >= 3 ? 3.6 : 2.8, "#ffe192", "#172f40");
+    if (inside(x, y)) visibleLandfalls.push({ ...event, x, y });
   }
+  $("zoom").textContent = z.toFixed(1) + "×";
+  $("visible").textContent = n.toLocaleString("en-US") + " track" + (n === 1 ? "" : "s") + " in view";
+  updateEmpty(n, visibleLandfalls.length);
   updateHover();
   overlay();
 }
@@ -588,7 +644,17 @@ function overlay() {
   const g = pen(front);
   g.clearRect(0, 0, W, H);
   const s = selected || hover;
-  if (!s || !s.path || !overlap(s.box)) return;
+  if (!s) return;
+  const showTrack = trackEnabled(s) && s.path && overlap(s.box);
+  if (!showTrack) {
+    // Inspecting a marker must never turn a hidden track layer back on.
+    const p = s.pts[selected ? point : hoverLandfallIndex];
+    if (p?.[6] && $("landfalls").checked && inside(X(p[0]), Y(p[1]))) {
+      dot(g, X(p[0]), Y(p[1]), 5, "#ffe192", "#fff");
+    }
+    if (selected && p) $("badge").classList.toggle("below", X(p[0]) < 320 && Y(p[1]) < 95);
+    return;
+  }
   // A highlight never changes the land or water colors.
   g.save();
   g.translate(shiftX, shiftY);
@@ -618,15 +684,17 @@ function overlay() {
 }
 function clearHover() {
   hover = null;
+  hoverLandfallIndex = null;
   $("tip").hidden = true;
   overlay();
 }
-function showTip(s, x, y) {
+function showTip(s, x, y, landfallIndex = null) {
   const t = $("tip");
-  if (hover !== s) {
+  if (hover !== s || hoverLandfallIndex !== landfallIndex) {
     hover = s;
+    hoverLandfallIndex = landfallIndex;
     overlay();
-    const l = s.land;
+    const l = landfallIndex === null ? s.land : s.pts[landfallIndex];
     t.innerHTML =
       "<strong>" +
       s.label +
@@ -641,7 +709,7 @@ function showTip(s, x, y) {
       val(s.low?.[4], "hPa") +
       "<br>" +
       (l
-        ? "Strongest flagged landfall &nbsp; " +
+        ? (landfallIndex === null ? "Strongest flagged landfall" : "Recorded landfall") + " &nbsp; " +
           val(l[3], "kt") +
           "<small>" +
           format(l[2], true) +
@@ -654,7 +722,7 @@ function showTip(s, x, y) {
         )
         .join(" · ") +
       "</small>" +
-      "<small>Click to inspect track</small>";
+      "<small>Click to inspect storm</small>";
   }
   t.hidden = false;
   t.style.left =
@@ -665,12 +733,13 @@ function showTip(s, x, y) {
 function preview(x, y) {
   $("coords").textContent = coord(lon(x), lat(y));
   if (selected) {
-    const hit = nearest(x, y, 16, selected);
+    const hit = nearestLandfall(x, y, 7, selected) || nearest(x, y, 16, selected);
     if (hit && point !== hit.index) inspect(hit.index, false);
   } else if (enabled) {
-    const hit = nearest(x, y);
+    const landfall = nearestLandfall(x, y);
+    const hit = landfall || nearest(x, y);
     if (hit) {
-      showTip(hit.s, x, y);
+      showTip(hit.s, x, y, landfall ? landfall.index : null);
     } else if (hover) clearHover();
   }
 }
@@ -726,7 +795,8 @@ front.onpointerup = (e) => {
     return;
   }
   const [x, y] = local(e);
-  const hit = nearest(x, y, e.pointerType === "touch" ? 16 : 7);
+  const radius = e.pointerType === "touch" ? 16 : 7;
+  const hit = nearestLandfall(x, y, radius) || nearest(x, y, radius);
   if (hit) pin(hit.s, hit.index);
   else deselect();
 };
@@ -800,7 +870,9 @@ function deselect() {
   tracksLayer.style.opacity = "1";
   $("badge").hidden = true;
   $("detail").hidden = true;
-  $("instruction").textContent = "Scroll to zoom · Drag to pan · Click a track to inspect";
+  const target = hitTargetText();
+  $("instruction").textContent = "Scroll to zoom · Drag to pan" +
+    (target ? " · Click " + target + " to inspect" : "");
   clearHover();
 }
 $("close").onclick = deselect;
@@ -809,8 +881,9 @@ function pin(s, i) {
   selected = s;
   tracksLayer.style.opacity = String(contextOpacity);
   $("detail").hidden = false;
-  $("instruction").textContent =
-    "Follow the gold track or scrub the chart · Orange points mark flagged landfalls";
+  $("instruction").textContent = trackEnabled(s)
+    ? "Follow the gold track or scrub the chart · Orange points mark flagged landfalls"
+    : "Scrub the chart · The track remains hidden by your layer settings";
   $("stormTitle").textContent = s.label + " · " + s.y;
   $("metadata").textContent =
     s.code + "  /  " + s.id + "   ·   " + dateRange(s) + "   ·   " + s.pts.length + " positions";
@@ -872,7 +945,7 @@ function inspect(i, follow = true) {
     "aria-valuetext",
     title + " " + coord(p[0], p[1]) + " " + val(p[3], "kt") + " " + val(p[4], "hPa"),
   );
-  if (follow && !inside(X(p[0]), Y(p[1]))) {
+  if (follow && (trackEnabled(selected) || (p[6] && $("landfalls").checked)) && !inside(X(p[0]), Y(p[1]))) {
     cx = p[0];
     cy = p[1];
     requestDraw();

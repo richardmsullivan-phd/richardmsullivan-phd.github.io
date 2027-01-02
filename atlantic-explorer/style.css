@@ -220,6 +220,21 @@ input {
 .blue {
   background: #6ab5d7;
 }
+.landfall-symbol {
+  display: inline-flex;
+  width: 23px;
+  flex: 0 0 23px;
+  align-items: center;
+  justify-content: center;
+}
+.landfall-symbol::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1.4px solid #172f40;
+  border-radius: 50%;
+  background: #ffe192;
+}
 #hint {
   min-height: 36px;
   margin-top: 8px;
