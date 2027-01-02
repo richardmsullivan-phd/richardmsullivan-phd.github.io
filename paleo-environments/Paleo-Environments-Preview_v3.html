@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paleo Environments · Richard M. Sullivan</title>
+  <style>
+/* Paleo Environments • offline draft
+   The main spacing controls are here. Both columns use the same guides. */
+:root {
+  --hero-padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  --column-gap: clamp(2rem, 4.2vw, 4rem);
+  --section-padding: clamp(2.5rem, 4.5vw, 4.5rem);
+  --ocean: #102b39;
+  --deep: #0c2431;
+  --paper: #f8f7f2;
+  --ink: #183746;
+  --muted: #40565f;
+  --slate: #e1e9e9;
+  --line: #cbd5d4;
+  --copper: #a96e4e;
+  --warm: #e2ac82;
+  --dim: #c6d6dc;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .27em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 5px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.wrap {
+  max-width: 1300px;
+  margin-inline: auto;
+  padding-inline: 44px;
+}
+
+.skip {
+  position: absolute;
+  top: -8rem;
+  left: 1rem;
+}
+
+.skip:focus {
+  top: 1rem;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--ink);
+  padding: .5rem 1rem;
+}
+
+/* Global navigation and footer */
+.dark {
+  background: var(--ocean);
+  color: #f5f6f3;
+}
+
+.top, .nav, .footer .wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.top, .footer .wrap {
+  justify-content: space-between;
+  gap: 12px 28px;
+}
+
+.top {
+  padding-block: 25px 23px;
+  border-bottom: 1px solid #ffffff24;
+  font-size: 13px;
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.brand span {
+  font-weight: 400;
+  letter-spacing: .03em;
+}
+
+.nav {
+  color: #c5d8df;
+  gap: 8px 25px;
+}
+
+.top a, .footer a {
+  text-decoration: none;
+}
+
+.nav a:hover, .nav [aria-current], .footer a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.nav [aria-current] {
+  text-decoration-color: var(--warm);
+  text-decoration-thickness: 2px;
+}
+
+.footer {
+  background: var(--deep);
+  color: #bfd2da;
+  font-size: 13px;
+  padding-block: 24px;
+}
+
+/* Title, landscape comparison and section columns */
+.hero, .split {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: var(--column-gap);
+  align-items: center;
+}
+
+.hero {
+  padding-block: var(--hero-padding);
+}
+
+.kicker {
+  margin: 0 0 .8rem;
+  font-size: .8125rem;
+  font-weight: 680;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dark .kicker {
+  color: var(--warm);
+}
+
+h1, h2, h3 {
+  font: 400 2.35rem/1.1 var(--serif);
+  letter-spacing: -.03em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 5.45vw, 4.8rem);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.35vw, 2.85rem);
+}
+
+h3 {
+  font-size: 1.65rem;
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--dim);
+  max-width: 45ch;
+  margin: 0;
+}
+
+.hero-figure figcaption {
+  color: var(--dim);
+  margin-top: .65rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.caption-instruction {
+  color: #f5f6f3;
+}
+
+/* Fieldwork and research sections */
+.section {
+  padding-block: var(--section-padding);
+}
+
+.slate {
+  background: var(--slate);
+}
+
+.split.flip {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+}
+
+.prose p:not(.kicker) {
+  color: var(--muted);
+  margin: 0 0 1rem;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+.ruled::before {
+  content: "";
+  display: block;
+  background: var(--copper);
+  height: 2px;
+  width: 36px;
+  margin-bottom: 1rem;
+}
+
+.field-photo img {
+  width: 100%;
+  height: auto;
+}
+
+/* Keep the evidence and proxy sections visually connected. */
+#reading-the-record {
+  padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+#Understanding-Sedimentary-Proxies {
+  padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+#reading-the-record .split.flip,
+#Understanding-Sedimentary-Proxies .split {
+  align-items: start;
+}
+
+#reading-the-record .split.flip {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+}
+
+#reading-the-record .core-figure{
+  padding-top: 0;
+}
+
+#Understanding-Sedimentary-Proxies .proxy-media {
+  /* Align the top of each illustration with its section heading. */
+  padding-top: calc(.8125rem * 1.65 + .8rem + 2px + 1rem);
+}
+
+#reading-the-record .core-figure img,
+#Understanding-Sedimentary-Proxies figure img,
+#Understanding-Sedimentary-Proxies video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#Understanding-Sedimentary-Proxies .proxy-media figure + figure {
+  margin-top: 1.75rem;
+}
+
+#Understanding-Sedimentary-Proxies .animation-frame,
+#Understanding-Sedimentary-Proxies .proxy-media > figure > img {
+  border: 1px solid var(--ocean);
+}
+
+/* Compact, single play/pause button over the animation. */
+.animation-frame {
+  position: relative;
+}
+
+.animation-toggle {
+  position: absolute;
+  right: .55rem;
+  bottom: .55rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #ffffffa0;
+  border-radius: 50%;
+  background: #102b39df;
+  color: #fff;
+  cursor: pointer;
+}
+
+.animation-toggle[hidden] {
+  display: none;
+}
+
+.animation-toggle:hover {
+  background: var(--ink);
+}
+
+.animation-toggle:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+.animation-toggle svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.animation-toggle .pause-icon,
+.animation-toggle[data-playing="true"] .play-icon {
+  display: none;
+}
+
+.animation-toggle[data-playing="true"] .pause-icon {
+  display: block;
+}
+
+.media-credit {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.media-caption {
+  padding-top: .68rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.media-caption strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.notes {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  min-height: clamp(11rem, 29vw, 22rem);
+  padding: 1.35rem;
+  border: 1px dashed #698189;
+  background: #d5e0e1;
+}
+
+.slot strong {
+  display: block;
+  font: 400 clamp(1.55rem, 3vw, 2.05rem)/1.15 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.slot span {
+  display: block;
+  padding-top: .55rem;
+  max-width: 38ch;
+  color: var(--muted);
+}
+
+/* The image labels clip with their respective landscapes. */
+.compare-tag-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.compare-tag-layer--present {
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+
+.compare-tag-layer--past {
+  clip-path: inset(0 0 0 var(--reveal));
+}
+
+.compare-tag {
+  position: absolute;
+  top: 12px;
+  background: transparent;
+  padding: .26rem .62rem;
+  font: 650 .7rem/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--ocean);
+}
+
+.compare-tag small {
+  display: block;
+  margin-top: .1rem;
+  font-size: .68rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.compare-tag--present {
+  left: 12px;
+}
+
+.compare-tag--past {
+  right: 12px;
+}
+
+/* Hard-edge landscape comparison */
+.compare-stage {
+  --reveal: 50%;
+  position: relative;
+  aspect-ratio: 613.05/323;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #d8e4e1;
+  isolation: isolate;
+}
+
+.compare-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.compare-modern {
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+
+.compare-divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--reveal);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 0 1px #0c243144;
+  pointer-events: none;
+}
+
+.compare-grip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 600 20px/1 var(--sans);
+  white-space: pre;
+  box-shadow: 0 1px 4px #0c243166;
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  appearance: none;
+  background: transparent;
+  touch-action: pan-y;
+}
+
+.compare-range::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.compare-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.compare-range::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+
+.compare-range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.compare-stage:has(.compare-range:focus-visible) {
+  outline: 2px solid var(--warm);
+  outline-offset: 4px;
+}
+
+.compare-stage:has(.compare-range:focus-visible) .compare-grip {
+  outline: 2px solid var(--warm);
+  outline-offset: 2px;
+}
+
+.compare-stage[data-endpoint=left] .compare-grip {
+  left: 10px;
+}
+
+.compare-stage[data-endpoint=right] .compare-grip {
+  left: -10px;
+}
+
+.case-study-figure img {
+  display: block;
+  width: 80%;
+  height: auto;
+  border: 1px solid var(--ocean);
+}
+
+#research-example .split {
+  align-items: start;
+}
+
+/* Responsive navigation and stacked columns */
+@media (max-width: 990px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 16px;
+  }
+  .nav {
+    gap: 6px 16px;
+  }
+  .wrap {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 840px) {
+  .hero, .split, .split.flip,
+  #reading-the-record .split.flip {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  #reading-the-record .core-figure,
+  #Understanding-Sedimentary-Proxies .proxy-media {
+    padding-top: 0;
+  }
+  .hero {
+    padding-block: 1.85rem 1.5rem;
+  }
+  .hero-figure, .field-photo {
+    width: 100%;
+  }
+  .lede {
+    max-width: 60ch;
+  }
+  .flip .prose {
+    grid-row: 1;
+  }
+  h1 {
+    font-size: clamp(2.55rem, 7.2vw, 3.6rem);
+    margin-bottom: .85rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .top {
+    font-size: 12px;
+  }
+  .nav {
+    column-gap: 12px;
+  }
+  .wrap {
+    padding-inline: 5%;
+  }
+  .compare-tag {
+    top: 7px;
+    font-size: .63rem;
+    padding: .18rem .4rem;
+  }
+  .compare-tag small {
+    font-size: .6rem;
+  }
+  .compare-tag--past {
+    right: 7px;
+  }
+  .compare-tag--present {
+    left: 7px;
+  }
+}
+
+@media print {
+  .top, .footer, .compare-grip {
+    display: none;
+  }
+  figure, .notes {
+    break-inside: avoid;
+  }
+}
+
+/* Swap the columns in A Longer Perspective */
+@media (min-width: 841px) {
+
+  #why-study-the-past .field-photo {
+    order: -1;
+  }
+
+}
+
+  </style>
+</head>
+<body>
+  <div class="research-page">
+    <a class="skip" href="#content-paleo-environments">Skip to content</a>
+
+    <!-- HEADER AND HERO: Edit the title and short introductory copy here. -->
+    <header class="dark" id="top">
+      <div class="wrap">
+        <!-- Site name and main navigation -->
+        <div class="top">
+          <a href="https://richardmsullivan.com/" class="brand">RICHARD M. SULLIVAN <span> / Ph.D.</span></a>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="https://richardmsullivan.com/">Home</a>
+            <a href="https://richardmsullivan.com/#research" aria-current="location">Research</a>
+            <a href="https://richardmsullivan.com/atlantic-explorer/">Track Explorer</a>
+            <a href="https://scholar.google.com/citations?user=DAk1LXgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Publications</a>
+            <a href="https://richardmsullivan.com/#teaching">Teaching</a>
+            <a href="https://richardmsullivan.com/#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://richardmsullivan.com/Richard-Sullivan-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)">CV</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="wrap hero">
+        <div>
+          <p class="kicker">Research · Geological records</p>
+          <h1>Paleo Environments</h1>
+          <!-- EDIT THE HERO TEXT BELOW -->
+          <p class="lede">Reconstructing past environments reveals the range and pace of environmental change, placing the modern world in a longer-term perspective.</p>
+        </div>
+
+        <!-- SLIDER IMAGES: Replace the matching SVG in the assets folder.
+             Both files need the same canvas size and aligned landscape geometry.
+             "paleo" is the background; "modern" is revealed over it. -->
+        <figure class="hero-figure paleo-figure">
+
+          <div class="compare-stage" id="landscape-comparison">
+            <img class="compare-paleo" src="assets/paleo_slider_paleo.svg"
+                 alt="Earlier basin landscape, including vegetation, former water level, and sediments."
+                 width="613" height="323" draggable="false">
+            <img class="compare-modern" src="assets/paleo_slider_modern.svg"
+                 alt="Modern basin landscape showing changed water level and sediment accumulation."
+                 width="613" height="323" draggable="false">
+
+              <div class="compare-tag-layer compare-tag-layer--past" aria-hidden="true">
+                <span class="compare-tag compare-tag--past">Past:<small>Lower sea level</small></span>
+              </div>
+
+              <div class="compare-tag-layer compare-tag-layer--present" aria-hidden="true">
+                <span class="compare-tag compare-tag--present">Present:<small>Modern sea level</small></span>
+              </div>
+
+            <div class="compare-divider" aria-hidden="true">
+              <span class="compare-grip">‹ ›</span>
+            </div>
+            <input class="compare-range" type="range" min="0" max="100" step="1"
+                   value="50" aria-label="Amount of modern landscape revealed"
+                   aria-valuetext="50% modern, 50% paleo" aria-describedby="compare-caption">
+          </div>
+          <!-- EDIT THE FIGURE CAPTION BELOW -->
+
+          <figcaption id="compare-caption">
+            Basin &amp; landscape evolution. Drag the divider or use the arrow keys to compare.
+            <span class="caption-explanation">
+              — Water level changes may also drive changes in topography, vegetation, and water chemistry. Sediments that accumulate in a protected basin can preserve evidence of these changes.
+            </span>
+          </figcaption>
+
+        </figure>
+      </div>
+    </header>
+
+    <main id="content-paleo-environments" tabindex="-1">
+
+      <!-- SECTION 1: WHY THE PAST MATTERS. Edit these paragraphs freely. -->
+      <section class="section" id="why-study-the-past">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="kicker">A longer perspective</p>
+            <h2 class="ruled">Why study past environments?</h2>
+            <p>
+              Modern observations capture only a fraction of the variability experienced by
+              Earth's climate and environmental systems. This narrow range limits our ability to 
+              properly assess the potential magnitude of extreme climate & weather events (e.g., drought and hurricanes)
+              and the frequency with which they occur. Critically, much of our instrumental record coincides with a 
+              period of anthropogenic warming, complicating efforts to distinguish natural climate variability from human-driven environmental change.
+            </p>
+            <p>
+              By reconstructing earlier environments and identifying evidence of past 
+              conditions and extremes, we can substantially expand our understanding of natural climate variability
+              over a wide range of timescales, contextualize contemporary environmental change, and provide
+              better estimates of how often (and under what conditions) devastating events may occur.
+            </p>
+          </div>
+
+          <!-- FIELD PHOTO AND CAPTION
+               A second photo is included at assets/salt-pond.jpg.
+               When switching photos, also update the alt text and caption below. -->
+          <figure class="field-photo">
+            <img src="assets/DSC3139.jpg"
+                 alt="Collecting a 12 m long sediment core from Salt Pond, a coastal kettle pond in Falmouth, Massachusetts.">
+            <figcaption class="media-caption">
+              Collecting a 12 m long sediment core from Salt Pond (a coastal kettle pond in Falmouth MA) using a portable submersible vibracore.
+              Read the article <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2014EF000274" target="_blank" rel="noopener noreferrer">here</a>.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE EVIDENCE AND METHODS. Replace or refine this text. -->
+      <section class="section slate" id="reading-the-record">
+        <div class="wrap split flip">
+          <figure class="core-figure">
+            <img src="assets/conceptualCorePlot-06.png"
+                 alt="Sediment core profile showing changes in coarse sediment fraction with depth and a close-up of coarse sediment grains.">
+            <figcaption class="media-caption">
+              <strong>A short section of a sediment core.</strong> Here, layers of coarse carbonate sand interrupt the accumulation
+              of fine-grained carbonate mud. The yellow line illustrates variations in coarse sediment content, with the inset 
+              showing a magnified view of one such deposit. The plotted values are illustrative.
+            </figcaption>
+          </figure>
+          <div class="prose">
+            <p class="kicker">The evidence</p>
+            <h2 class="ruled">Reading the environmental record</h2>
+            <p>
+              Although past environmental conditions cannot be observed directly, indirect evidence of those conditions often remains archived in
+              geologic records. Sedimentary deposits, biological remains, and geochemical signatures can all serve as proxies for past environmental conditions.
+            </p>
+            <p>
+              By combining these indicators with stratigraphic analysis and dating methods such as radiocarbon dating, we can reconstruct changes in 
+              climate, hydrology, ecosystems, and extreme event activity across a range of spatial and temporal scales.
+            </p>
+          </div>
+        </div>
+      </section>
+
+<!-- SECTION 3: How sedimentary proxies work. -->
+      <section class="section slate" id="Understanding-Sedimentary-Proxies">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="kicker">Geological Archives</p>
+            <h2 class="ruled">Understanding Sedimentary Proxies</h2>
+            <p>
+              On a calm day, fine-grained material such as pollen and dust, and the occasional leaf may float through the air or across the surface of the water before sinking to
+              the bottom of a pond or similar protected aquatic environment. Other mechanisms are also at play within the water.
+              Microscopic organisms, including phytoplankton, ostracods, and foraminifera, also contribute to
+              biological processes within the system. Larger organisms (e.g., fish or amphibians) feed
+              on aquatic plants and these smaller animals. Together, these processes contribute to the accumulation
+              of fine-grained, organic-rich muds and inorganic sediments that may form the background sedimentary matrix of such environments. This is the mud, muck,
+              and ooze (e.g., sapropel, gyttja, or marl depending on the environment) that your feet sink into when wading through a
+              shallow pond or quiescent embayment.
+            </p>
+            <p>
+              However, the types of material deposited within the basin may change when the energy of the system increases. For
+              example, during a tropical cyclone or other such high-energy event, the increased wind and wave energy can mobilize
+              coarser sediments transporting them into the basin. This material may be sourced from barrier beaches or dunes 
+              or from other coarse/sandy deposits that are hydrodynamically accessible to the storm-driven water. Heavy rain falling on 
+              the surrounding landscape may wash coarse terrestrial material into the basin. This terrigenous input can remain distinct
+              from the aquatic material, providing clues to the provenance of the sediments within the basin.
+            </p>
+            <p>
+            This overwash material is deposited atop the finer-grained background sedimentary matrix, forming distinct 
+            layers within the stratigraphy of the system. When the storm passes and depositional energies subside, the fine-grained sediments
+            once again dominate the sedimentary deposits. In oxygen-depleted environments (e.g., anoxic or dysoxic), the risk of bioturbation
+            stays low, meaning that it is unlikely that benthic organisms will disturb the sedimentary layers.          
+            These layers may be preserved for thousands of years, providing a record of past storm events and other high-energy processes.
+            </p>
+            <p>
+              By combining these proxies with stratigraphic analysis and chronological
+              methods, including the radiocarbon dating of terrestrial plant macrofossils (e.g., leaves and twigs), we can reconstruct past environments
+              and conditions and determine the timing of past transitions. Using these localized reconstructions, we may then deduce the changes in climate, hydrology, ecosystems, and extreme-event
+              activity driving these local changes, ultimately letting us examine how these larger processes and systems varied over time and space.
+            </p>
+          </div>
+          <div class="proxy-media">
+            <figure>
+              <div class="animation-frame">
+                <video id="storm-overwash-animation"
+                       loop
+                       muted
+                       playsinline
+                       preload="metadata"
+                       aria-label="Animation illustrating storm-driven overwash into a protected lagoon."
+                       poster="assets/Storm-Overwash.gif">
+                  <source src="assets/Storm-Overwash.webm" type="video/webm">
+                  <img src="assets/Storm-Overwash.gif"
+                       alt="Animation illustrating storm-driven overwash into a protected lagoon.">
+                </video>
+                <button class="animation-toggle" type="button" aria-label="Play animation"
+                        aria-controls="storm-overwash-animation" title="Play animation" data-playing="false">
+                  <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18l14-9z"/></svg>
+                  <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                </button>
+              </div>
+              <figcaption class="media-caption">
+                <strong>Storm-driven sediment transport.</strong> Hurricane-force winds and waves mobilize coarse
+                sediments and transport them into the protected basin, where they may be preserved in the sedimentary record.
+                <span class="media-credit">Animation: WHOI Graphics, Woods Hole Oceanographic Institution.</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <!-- Add the original Bacalar main sedimentology figure to assets under this filename. -->
+              <img src="assets/bacalar-core-logs.png"
+                   alt="Two sediment cores from Cenote Negro showing core photographs, X-ray radiographs, coarse sediment profiles, radiocarbon ages, and magnified coarse deposits."
+                   loading="lazy">
+              <figcaption class="media-caption">
+                <strong>Sediment records from Cenote Negro, Bacalar, Mexico.</strong> Core photographs, X-ray radiographs,
+                and coarse sediment profiles reveal distinct coarse-grained layers. Insets show examples of the coarse sediment fraction;
+                black squares indicate radiocarbon ages.
+                <a href="https://doi.org/10.1029/2024GL113940" target="_blank" rel="noopener noreferrer">Source: published study.</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: RESEARCH EXAMPLE. Currently a draft placeholder. -->
+      <section class="section" id="research-example">
+        <div class="wrap split">
+          <div class="prose">
+            <p class="kicker">Case Study</p>
+            <h2 class="ruled">2,400 years of hurricanes</h2>
+            <p>
+             Historical records reveal substantial multidecadal variability in the frequency and geographic distribution of Atlantic hurricane impacts. However, the relatively
+             short observational record limits our understanding of how these patterns have evolved over longer timescales and how they may be influenced by changes in the
+             background climate state.
+            </p>
+            <p>
+             To investigate this variability, we recovered sediment cores from Cenote Negro, a deep, flooded karst basin connected to Laguna Bacalar on the Yucatán Peninsula in
+             Mexico. Storm-induced sediment deposits preserved within these cores provide evidence of hurricane activity extending back approximately 2,400 years.
+             </p>
+             <p>
+             By combining this reconstruction with other regional sedimentary records and comparing them with records from New England, we identified intervals when increased 
+             hurricane activity in one region coincided with reduced activity in the other. These findings suggest that long-term changes in climate and atmospheric circulation 
+             can influence not only the frequency of hurricane activity, but also its geographic distribution.
+            </p>
+            <p><a href="https://doi.org/10.1029/2024GL113940" target="_blank" rel="noopener noreferrer">Read the study here</a></p>
+          </div>
+          <figure class="case-study-figure">
+            <img src="assets/bacalar-site-map.png"
+                alt="Historical hurricane tracks, regional reconstruction sites,
+                and bathymetry of Cenote Negro">
+
+            <figcaption class="media-caption">
+              <strong>Study region and sedimentary archive.</strong>
+              Historical hurricane tracks and regional variations in hurricane
+              frequency provide context for paleohurricane reconstructions
+              across the western North Atlantic. The aerial imagery and
+              bathymetric map show Cenote Negro and the sediment core locations.
+              Figure from <a href="https://doi.org/10.1029/2024GL113940"
+              target="_blank" rel="noopener">Sullivan et al. (2025)</a>.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="contact" class="footer">
+        <div class="wrap">
+            <div>
+                <span>Richard M. Sullivan · Lehigh University</span><br>
+                <span>© 2026 Richard Sullivan. All rights reserved.</span> &nbsp;·&nbsp; <a href="https://richardmsullivan.com/reuse.html">Reuse</a>
+            </div>
+            <span><a href="mailto:ris625@lehigh.edu">Contact</a> &nbsp;·&nbsp; <a href="https://orcid.org/0000-0002-7419-1159" target="_blank" rel="noopener">ORCID</a> &nbsp;·&nbsp; <a href="#top">Back to top ↑</a></span>
+        </div>
+    </footer>
+  </div>
+  <script>
+// Slider behavior: usually no editing needed.
+
+(() => {
+  const animation = document.getElementById('storm-overwash-animation');
+  const toggle = document.querySelector('.animation-toggle');
+
+  function syncPlayback() {
+    const playing = !animation.paused && !animation.ended;
+    const label = playing ? 'Pause animation' : 'Play animation';
+    toggle.dataset.playing = String(playing);
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+  }
+
+  toggle.addEventListener('click', () => {
+    if (animation.paused) {
+      animation.play().catch(syncPlayback);
+    } else {
+      animation.pause();
+    }
+  });
+
+  animation.addEventListener('play', syncPlayback);
+  animation.addEventListener('pause', syncPlayback);
+  animation.addEventListener('ended', syncPlayback);
+  animation.addEventListener('error', () => { toggle.hidden = true; });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animation.play().catch(syncPlayback);
+  }
+  syncPlayback();
+})();
+
+(() => {
+  const stage = document.getElementById('landscape-comparison');
+  const range = stage.querySelector('input');
+  function reveal() {
+    const modern = Number(range.value);
+    stage.style.setProperty('--reveal', modern + '%');
+    stage.dataset.endpoint = modern <= 1 ? 'left' : modern >= 99 ? 'right' : '';
+    range.setAttribute('aria-valuetext', modern + '% modern, ' + (100 - modern) + '% paleo');
+  }
+  range.addEventListener('input', reveal);
+  reveal();
+})();
+
+  </script>
+</body>
+</html>
